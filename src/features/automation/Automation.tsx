@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 
 import {
   CalendarClock,
@@ -45,9 +46,32 @@ const initialSchedules: ResearchSchedule[] = [
   },
 ]
 
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+}
+
+const itemVariants = {
+  hidden: {
+    opacity: 0,
+    y: 18,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.4,
+      ease: 'easeOut' as const,
+    },
+  },
+}
+
 export default function Automation() {
   const [schedules, setSchedules] = useState(initialSchedules)
-
   const [showForm, setShowForm] = useState(false)
 
   const [name, setName] = useState('')
@@ -68,9 +92,9 @@ export default function Automation() {
 
     const newSchedule: ResearchSchedule = {
       id: Date.now(),
-      name,
-      location,
-      category,
+      name: name.trim(),
+      location: location.trim(),
+      category: category.trim(),
       frequency,
       nextRun: 'Pending',
       status: 'Active',
@@ -112,10 +136,20 @@ export default function Automation() {
   }
 
   return (
-    <div className="automation-page">
+    <motion.div
+      className="automation-page"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+    >
 
       {/* Page Header */}
-      <div className="page-heading">
+      <motion.div
+        className="page-heading"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45 }}
+      >
         <div>
           <h2>Automation & Scheduling</h2>
           <p>
@@ -123,28 +157,43 @@ export default function Automation() {
           </p>
         </div>
 
-        <button
+        <motion.button
           className="automation-primary-button"
           onClick={() => setShowForm(!showForm)}
           type="button"
+          whileHover={{ scale: 1.04, y: -2 }}
+          whileTap={{ scale: 0.96 }}
         >
           <Plus size={17} />
           Create Schedule
-        </button>
-      </div>
+        </motion.button>
+      </motion.div>
 
       {/* Overview */}
-      <div className="automation-overview">
+      <motion.div
+        className="automation-overview"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
 
-        <div className="automation-overview-card">
+        <motion.div
+          className="automation-overview-card"
+          variants={itemVariants}
+          whileHover={{ y: -5 }}
+        >
           <CalendarClock size={22} />
           <div>
             <p>Total Schedules</p>
             <h3>{schedules.length}</h3>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="automation-overview-card">
+        <motion.div
+          className="automation-overview-card"
+          variants={itemVariants}
+          whileHover={{ y: -5 }}
+        >
           <Play size={22} />
           <div>
             <p>Active Schedules</p>
@@ -154,9 +203,13 @@ export default function Automation() {
               ).length}
             </h3>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="automation-overview-card">
+        <motion.div
+          className="automation-overview-card"
+          variants={itemVariants}
+          whileHover={{ y: -5 }}
+        >
           <Pause size={22} />
           <div>
             <p>Paused Schedules</p>
@@ -166,95 +219,118 @@ export default function Automation() {
               ).length}
             </h3>
           </div>
-        </div>
+        </motion.div>
 
-      </div>
+      </motion.div>
 
       {/* Create Schedule Form */}
-      {showForm && (
-        <div className="automation-form-card">
+      <AnimatePresence>
+        {showForm && (
+          <motion.div
+            className="automation-form-card"
+            initial={{ opacity: 0, height: 0, y: -12 }}
+            animate={{ opacity: 1, height: 'auto', y: 0 }}
+            exit={{ opacity: 0, height: 0, y: -12 }}
+            transition={{ duration: 0.3 }}
+            style={{ overflow: 'hidden' }}
+          >
 
-          <h3>Create Research Schedule</h3>
+            <h3>Create Research Schedule</h3>
 
-          <div className="automation-form-grid">
-
-            <div className="automation-form-group">
-              <label>Schedule Name *</label>
-              <input
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Enter schedule name"
-              />
-            </div>
-
-            <div className="automation-form-group">
-              <label>Business Location *</label>
-              <input
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                placeholder="Enter location"
-              />
-            </div>
-
-            <div className="automation-form-group">
-              <label>Business Category *</label>
-              <input
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                placeholder="Enter category"
-              />
-            </div>
-
-            <div className="automation-form-group">
-              <label>Frequency *</label>
-              <select
-                value={frequency}
-                onChange={(e) => setFrequency(e.target.value)}
-              >
-                <option value="Daily">Daily</option>
-                <option value="Weekly">Weekly</option>
-                <option value="Monthly">Monthly</option>
-              </select>
-            </div>
-
-            <div className="automation-form-group">
-              <label>Maximum Results</label>
-              <select
-                value={limit}
-                onChange={(e) => setLimit(e.target.value)}
-              >
-                <option value="10">10</option>
-                <option value="25">25</option>
-                <option value="50">50</option>
-              </select>
-            </div>
-
-          </div>
-
-          <div className="automation-form-actions">
-            <button
-              type="button"
-              className="automation-secondary-button"
-              onClick={() => setShowForm(false)}
+            <motion.div
+              className="automation-form-grid"
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
             >
-              Cancel
-            </button>
 
-            <button
-              type="button"
-              className="automation-primary-button"
-              onClick={handleCreateSchedule}
-            >
-              <Plus size={16} />
-              Save Schedule
-            </button>
-          </div>
+              <motion.div className="automation-form-group" variants={itemVariants}>
+                <label>Schedule Name *</label>
+                <input
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Enter schedule name"
+                />
+              </motion.div>
 
-        </div>
-      )}
+              <motion.div className="automation-form-group" variants={itemVariants}>
+                <label>Business Location *</label>
+                <input
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  placeholder="Enter location"
+                />
+              </motion.div>
+
+              <motion.div className="automation-form-group" variants={itemVariants}>
+                <label>Business Category *</label>
+                <input
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  placeholder="Enter category"
+                />
+              </motion.div>
+
+              <motion.div className="automation-form-group" variants={itemVariants}>
+                <label>Frequency *</label>
+                <select
+                  value={frequency}
+                  onChange={(e) => setFrequency(e.target.value)}
+                >
+                  <option value="Daily">Daily</option>
+                  <option value="Weekly">Weekly</option>
+                  <option value="Monthly">Monthly</option>
+                </select>
+              </motion.div>
+
+              <motion.div className="automation-form-group" variants={itemVariants}>
+                <label>Maximum Results</label>
+                <select
+                  value={limit}
+                  onChange={(e) => setLimit(e.target.value)}
+                >
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+              </motion.div>
+
+            </motion.div>
+
+            <div className="automation-form-actions">
+              <motion.button
+                type="button"
+                className="automation-secondary-button"
+                onClick={() => setShowForm(false)}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.96 }}
+              >
+                Cancel
+              </motion.button>
+
+              <motion.button
+                type="button"
+                className="automation-primary-button"
+                onClick={handleCreateSchedule}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+              >
+                <Plus size={16} />
+                Save Schedule
+              </motion.button>
+            </div>
+
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Schedule List */}
-      <div className="automation-schedules-card">
+      <motion.div
+        className="automation-schedules-card"
+        initial={{ opacity: 0, y: 22 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.25 }}
+      >
 
         <div className="automation-section-heading">
           <div>
@@ -279,89 +355,113 @@ export default function Automation() {
             </thead>
 
             <tbody>
-              {schedules.map((schedule) => (
-                <tr key={schedule.id}>
-                  <td>{schedule.name}</td>
+              <AnimatePresence mode="popLayout">
+                {schedules.map((schedule) => (
+                  <motion.tr
+                    key={schedule.id}
+                    layout
+                    initial={{ opacity: 0, x: -15 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 20 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <td>{schedule.name}</td>
 
-                  <td>
-                    <MapPin size={14} />
-                    {schedule.location}
-                  </td>
+                    <td>
+                      <MapPin size={14} />
+                      {schedule.location}
+                    </td>
 
-                  <td>
-                    <Building2 size={14} />
-                    {schedule.category}
-                  </td>
+                    <td>
+                      <Building2 size={14} />
+                      {schedule.category}
+                    </td>
 
-                  <td>
-                    <Clock size={14} />
-                    {schedule.frequency}
-                  </td>
+                    <td>
+                      <Clock size={14} />
+                      {schedule.frequency}
+                    </td>
 
-                  <td>{schedule.nextRun}</td>
+                    <td>{schedule.nextRun}</td>
 
-                  <td>
-                    <span
-                      className={`automation-status ${
-                        schedule.status === 'Active'
-                          ? 'active'
-                          : 'paused'
-                      }`}
-                    >
-                      {schedule.status}
-                    </span>
-                  </td>
-
-                  <td>
-                    <div className="automation-actions">
-
-                      <button
-                        type="button"
-                        title={
+                    <td>
+                      <motion.span
+                        className={`automation-status ${
                           schedule.status === 'Active'
-                            ? 'Pause schedule'
-                            : 'Activate schedule'
-                        }
-                        onClick={() => toggleStatus(schedule.id)}
+                            ? 'active'
+                            : 'paused'
+                        }`}
+                        whileHover={{ scale: 1.06 }}
                       >
-                        {schedule.status === 'Active'
-                          ? <Pause size={16} />
-                          : <Play size={16} />}
-                      </button>
+                        {schedule.status}
+                      </motion.span>
+                    </td>
 
-                      <button
-                        type="button"
-                        title="Delete schedule"
-                        onClick={() => deleteSchedule(schedule.id)}
-                      >
-                        <Trash2 size={16} />
-                      </button>
+                    <td>
+                      <div className="automation-actions">
 
-                    </div>
-                  </td>
-                </tr>
-              ))}
+                        <motion.button
+                          type="button"
+                          title={
+                            schedule.status === 'Active'
+                              ? 'Pause schedule'
+                              : 'Activate schedule'
+                          }
+                          onClick={() => toggleStatus(schedule.id)}
+                          whileHover={{ scale: 1.15 }}
+                          whileTap={{ scale: 0.9 }}
+                        >
+                          {schedule.status === 'Active'
+                            ? <Pause size={16} />
+                            : <Play size={16} />}
+                        </motion.button>
 
-              {schedules.length === 0 && (
-                <tr>
-                  <td colSpan={7} className="automation-empty">
-                    No research schedules available.
-                  </td>
-                </tr>
-              )}
+                        <motion.button
+                          type="button"
+                          title="Delete schedule"
+                          onClick={() => deleteSchedule(schedule.id)}
+                          whileHover={{ scale: 1.15 }}
+                          whileTap={{ scale: 0.9 }}
+                        >
+                          <Trash2 size={16} />
+                        </motion.button>
 
+                      </div>
+                    </td>
+                  </motion.tr>
+                ))}
+
+                {schedules.length === 0 && (
+                  <motion.tr
+                    key="empty"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                  >
+                    <td colSpan={7} className="automation-empty">
+                      No research schedules available.
+                    </td>
+                  </motion.tr>
+                )}
+              </AnimatePresence>
             </tbody>
           </table>
         </div>
 
-      </div>
+      </motion.div>
 
-      <p className="automation-note">
+      {/* Demo Notice */}
+      <motion.p
+        className="automation-note"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.6 }}
+      >
         Note: Frontend demo only. Schedules are stored in temporary
         component state. Automatic execution will be implemented
         during backend integration.
-      </p>
+      </motion.p>
 
-    </div>
+    </motion.div>
   )
 }

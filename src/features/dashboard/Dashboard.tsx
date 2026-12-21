@@ -1,4 +1,12 @@
 
+import { useEffect, useState } from 'react'
+import {
+  motion,
+  useMotionValue,
+  useTransform,
+  animate,
+} from 'framer-motion'
+
 import {
   Activity,
   ArrowRight,
@@ -14,9 +22,11 @@ import {
   Sparkles,
   TrendingUp,
 } from 'lucide-react'
+
 import { useNavigate } from 'react-router-dom'
 import '../../styles/dashboard.css'
 
+// Dashboard Statistics - Demo Data
 const stats = [
   {
     title: 'Total Businesses',
@@ -52,6 +62,7 @@ const stats = [
   },
 ]
 
+// Recent Businesses - Demo Data
 const businesses = [
   {
     name: 'ABC Digital Solutions',
@@ -87,6 +98,7 @@ const businesses = [
   },
 ]
 
+// Business Categories - Demo Data
 const categories = [
   { name: 'Digital Marketing', count: 420, percent: 85 },
   { name: 'IT Services', count: 310, percent: 65 },
@@ -94,6 +106,7 @@ const categories = [
   { name: 'Advertising', count: 168, percent: 36 },
 ]
 
+// Monthly Research - Demo Data
 const monthlyData = [
   { month: 'Jul', value: 35 },
   { month: 'Aug', value: 48 },
@@ -103,21 +116,101 @@ const monthlyData = [
   { month: 'Dec', value: 88 },
 ]
 
+// Research Activity Filter Data
+const activityRanges = {
+  '7days': {
+    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    values: [35, 48, 42, 68, 58, 88, 75],
+  },
+  '30days': {
+    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+    values: [42, 65, 55, 88],
+  },
+  '90days': {
+    labels: ['Month 1', 'Month 2', 'Month 3'],
+    values: [38, 62, 88],
+  },
+}
+
+// Generate Research Chart Paths
+function createChartPath(values: number[]) {
+  const points = values.map((value, index) => {
+    const x = (index / (values.length - 1)) * 700
+    const y = 200 - value * 1.8
+
+    return { x, y }
+  })
+
+  const line = points
+    .map((point, index) => {
+      return `${index === 0 ? 'M' : 'L'}${point.x} ${point.y}`
+    })
+    .join(' ')
+
+  const area = `${line} L700 220 L0 220 Z`
+
+  const lastPointY = points[points.length - 1].y
+
+  return {
+    line,
+    area,
+    lastPointY,
+  }
+}
+
+// Animated Number Component
+function AnimatedNumber({ value }: { value: string }) {
+  const numericValue = Number(value.replace(/,/g, ''))
+
+  const count = useMotionValue(0)
+
+  const rounded = useTransform(count, (latest) =>
+    Math.round(latest).toLocaleString('en-IN')
+  )
+
+  useEffect(() => {
+    const controls = animate(count, numericValue, {
+      duration: 1.5,
+      ease: 'easeOut',
+    })
+
+    return () => controls.stop()
+  }, [count, numericValue])
+
+  return <motion.span>{rounded}</motion.span>
+}
+
 function Dashboard() {
   const navigate = useNavigate()
+
+  // Research Activity Filter State
+  const [selectedRange, setSelectedRange] =
+    useState<keyof typeof activityRanges>('7days')
+
+  const currentActivity = activityRanges[selectedRange]
+  const chartPath = createChartPath(currentActivity.values)
 
   return (
     <div className="dashboard-page">
 
       {/* Page Header */}
-      <div className="dashboard-header">
+      <motion.div
+        className="dashboard-header"
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
         <div>
           <div className="dashboard-eyebrow">
             <Activity size={14} />
             BUSINESS INTELLIGENCE
           </div>
+
           <h1>Dashboard Overview</h1>
-          <p>Monitor your research activities and business opportunities.</p>
+
+          <p>
+            Monitor your research activities and business opportunities.
+          </p>
         </div>
 
         <div className="dashboard-header-actions">
@@ -135,29 +228,50 @@ function Dashboard() {
             <Plus size={17} /> New Research
           </button>
         </div>
-      </div>
+      </motion.div>
 
       {/* Stats */}
       <div className="dashboard-stats-grid">
-        {stats.map((stat) => {
+        {stats.map((stat, index) => {
           const Icon = stat.icon
 
           return (
-            <div className="dashboard-stat-card" key={stat.title}>
+            <motion.div
+              className="dashboard-stat-card"
+              key={stat.title}
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.1,
+                ease: 'easeOut',
+              }}
+              whileHover={{
+                y: -5,
+                transition: { duration: 0.2 },
+              }}
+            >
               <div className="stat-card-top">
                 <div className={`stat-icon ${stat.color}`}>
                   <Icon size={20} />
                 </div>
+
                 <span className="stat-change">
                   <TrendingUp size={13} />
                   {stat.change}
                 </span>
               </div>
 
-              <div className="stat-value">{stat.value}</div>
+              <div className="stat-value">
+                <AnimatedNumber value={stat.value} />
+              </div>
+
               <div className="stat-title">{stat.title}</div>
-              <div className="stat-description">{stat.description}</div>
-            </div>
+
+              <div className="stat-description">
+                {stat.description}
+              </div>
+            </motion.div>
           )
         })}
       </div>
@@ -166,14 +280,29 @@ function Dashboard() {
       <div className="dashboard-main-grid">
 
         {/* Research Activity */}
-        <section className="dashboard-panel activity-panel">
+        <motion.section
+          className="dashboard-panel activity-panel"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
           <div className="panel-header">
             <div>
               <h3>Research Activity</h3>
               <p>Business research performance over time</p>
             </div>
 
-            <select className="dashboard-select" defaultValue="7days">
+            {/* Functional Date Filter */}
+            <select
+              className="dashboard-select"
+              value={selectedRange}
+              onChange={(event) =>
+                setSelectedRange(
+                  event.target.value as keyof typeof activityRanges
+                )
+              }
+              aria-label="Select research activity period"
+            >
               <option value="7days">Last 7 days</option>
               <option value="30days">Last 30 days</option>
               <option value="90days">Last 90 days</option>
@@ -185,6 +314,7 @@ function Dashboard() {
               <span className="summary-label">Total Research</span>
               <strong>856</strong>
             </div>
+
             <div className="summary-trend">
               <TrendingUp size={15} />
               18.6% increase
@@ -214,51 +344,106 @@ function Dashboard() {
                 preserveAspectRatio="none"
                 className="activity-svg"
                 role="img"
-                aria-label="Illustrative research activity trend"
+                aria-label={`Illustrative research activity trend for ${
+                  selectedRange === '7days'
+                    ? 'last 7 days'
+                    : selectedRange === '30days'
+                      ? 'last 30 days'
+                      : 'last 90 days'
+                }`}
               >
                 <defs>
-                  <linearGradient id="activityFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#FF6B2C" stopOpacity="0.28" />
-                    <stop offset="100%" stopColor="#FF6B2C" stopOpacity="0" />
+                  <linearGradient
+                    id="activityFill"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop
+                      offset="0%"
+                      stopColor="#FF6B2C"
+                      stopOpacity="0.28"
+                    />
+                    <stop
+                      offset="100%"
+                      stopColor="#FF6B2C"
+                      stopOpacity="0"
+                    />
                   </linearGradient>
                 </defs>
 
-                <path
-                  d="M0 175 C40 160 55 130 100 145 S160 165 200 115 S270 135 300 95 S370 115 400 80 S470 100 500 65 S570 95 600 45 S660 60 700 25 L700 220 L0 220 Z"
+                {/* Animated Chart Area */}
+                <motion.path
+                  key={`area-${selectedRange}`}
+                  d={chartPath.area}
                   fill="url(#activityFill)"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 1 }}
                 />
 
-                <path
-                  d="M0 175 C40 160 55 130 100 145 S160 165 200 115 S270 135 300 95 S370 115 400 80 S470 100 500 65 S570 95 600 45 S660 60 700 25"
+                {/* Animated Chart Line */}
+                <motion.path
+                  key={`line-${selectedRange}`}
+                  d={chartPath.line}
                   fill="none"
                   stroke="#FF6B2C"
                   strokeWidth="3"
                   strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{
+                    duration: 1.5,
+                    ease: 'easeInOut',
+                  }}
                 />
 
-                <circle cx="700" cy="25" r="5" fill="#FF6B2C" />
+                {/* Latest Data Point */}
+                <motion.circle
+                  key={`point-${selectedRange}`}
+                  cx="700"
+                  cy={chartPath.lastPointY}
+                  r="5"
+                  fill="#FF6B2C"
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ delay: 1.3, duration: 0.3 }}
+                  style={{ transformOrigin: '700px center' }}
+                />
               </svg>
             </div>
           </div>
 
+          {/* Dynamic X-axis Labels */}
           <div className="chart-x-labels">
-            <span>Mon</span>
-            <span>Tue</span>
-            <span>Wed</span>
-            <span>Thu</span>
-            <span>Fri</span>
-            <span>Sat</span>
-            <span>Sun</span>
+            {currentActivity.labels.map((label, index) => (
+              <motion.span
+                key={label}
+                initial={{ opacity: 0, y: 5 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.06 }}
+              >
+                {label}
+              </motion.span>
+            ))}
           </div>
-        </section>
+        </motion.section>
 
         {/* Verification Donut */}
-        <section className="dashboard-panel verification-panel">
+        <motion.section
+          className="dashboard-panel verification-panel"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+        >
           <div className="panel-header">
             <div>
               <h3>Verification Status</h3>
               <p>Business data quality overview</p>
             </div>
+
             <button
               className="panel-icon-btn"
               onClick={() => navigate('/data-verification')}
@@ -269,12 +454,17 @@ function Dashboard() {
           </div>
 
           <div className="verification-chart-wrap">
-            <div className="verification-donut">
+            <motion.div
+              className="verification-donut"
+              initial={{ opacity: 0, scale: 0.7, rotate: -90 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              transition={{ duration: 1, delay: 0.5, ease: 'easeOut' }}
+            >
               <div className="donut-center">
                 <strong>1,248</strong>
                 <span>Total Records</span>
               </div>
-            </div>
+            </motion.div>
           </div>
 
           <div className="verification-legend">
@@ -283,94 +473,143 @@ function Dashboard() {
               <span>Verified</span>
               <strong>724</strong>
             </div>
+
             <div>
               <span className="legend-dot pending-dot" />
               <span>Pending</span>
               <strong>386</strong>
             </div>
+
             <div>
               <span className="legend-dot issue-dot" />
               <span>Issues</span>
               <strong>138</strong>
             </div>
           </div>
-        </section>
+        </motion.section>
       </div>
 
       {/* Secondary Charts */}
       <div className="dashboard-secondary-grid">
 
-        {/* Categories */}
-        <section className="dashboard-panel">
+        {/* Business Categories */}
+        <motion.section
+          className="dashboard-panel"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+        >
           <div className="panel-header">
             <div>
               <h3>Business Categories</h3>
               <p>Distribution by industry</p>
             </div>
+
             <Globe2 size={19} className="panel-muted-icon" />
           </div>
 
           <div className="category-list">
-            {categories.map((category) => (
+            {categories.map((category, index) => (
               <div className="category-item" key={category.name}>
                 <div className="category-info">
                   <span>{category.name}</span>
                   <strong>{category.count}</strong>
                 </div>
+
                 <div className="category-track">
-                  <div
+                  <motion.div
                     className="category-progress"
-                    style={{ width: `${category.percent}%` }}
+                    initial={{ width: 0 }}
+                    animate={{ width: `${category.percent}%` }}
+                    transition={{
+                      duration: 1.2,
+                      delay: 0.6 + index * 0.12,
+                      ease: 'easeOut',
+                    }}
                   />
                 </div>
               </div>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         {/* Monthly Research */}
-        <section className="dashboard-panel">
+        <motion.section
+          className="dashboard-panel"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.6 }}
+        >
           <div className="panel-header">
             <div>
               <h3>Monthly Research</h3>
               <p>Research volume by month</p>
             </div>
+
             <span className="chart-year">2026</span>
           </div>
 
           <div className="monthly-chart">
-            {monthlyData.map((item) => (
+            {monthlyData.map((item, index) => (
               <div className="monthly-bar-item" key={item.month}>
                 <div className="monthly-bar-track">
-                  <div
+                  <motion.div
                     className="monthly-bar"
-                    style={{ height: `${item.value}%` }}
+                    initial={{ height: 0 }}
+                    animate={{ height: `${item.value}%` }}
+                    transition={{
+                      duration: 1,
+                      delay: 0.6 + index * 0.1,
+                      ease: 'easeOut',
+                    }}
                     title={`${item.value}%`}
                   />
                 </div>
+
                 <span>{item.month}</span>
               </div>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         {/* Opportunity Score */}
-        <section className="dashboard-panel opportunity-panel">
+        <motion.section
+          className="dashboard-panel opportunity-panel"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.7 }}
+          whileHover={{ y: -3 }}
+        >
           <div className="panel-header">
             <div>
               <h3>Opportunity Score</h3>
               <p>Potential JD Digital leads</p>
             </div>
+
             <Sparkles size={19} className="opportunity-icon" />
           </div>
 
           <div className="opportunity-score">
-            <strong>78<span>/100</span></strong>
-            <span className="opportunity-status">Good Potential</span>
+            <strong>
+              78<span>/100</span>
+            </strong>
+
+            <span className="opportunity-status">
+              Good Potential
+            </span>
           </div>
 
           <div className="opportunity-track">
-            <div className="opportunity-progress" />
+            <motion.div
+              className="opportunity-progress"
+              initial={{ width: 0 }}
+              animate={{ width: '78%' }}
+              transition={{
+                duration: 1.3,
+                delay: 0.8,
+                ease: 'easeOut',
+              }}
+            />
           </div>
 
           <p className="opportunity-description">
@@ -384,11 +623,16 @@ function Dashboard() {
           >
             Explore Opportunities <ArrowRight size={15} />
           </button>
-        </section>
+        </motion.section>
       </div>
 
       {/* Recent Businesses */}
-      <section className="dashboard-panel recent-businesses-panel">
+      <motion.section
+        className="dashboard-panel recent-businesses-panel"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.8 }}
+      >
         <div className="panel-header">
           <div>
             <h3>Recent Businesses</h3>
@@ -417,23 +661,35 @@ function Dashboard() {
             </thead>
 
             <tbody>
-              {businesses.map((business) => (
-                <tr key={business.name}>
+              {businesses.map((business, index) => (
+                <motion.tr
+                  key={business.name}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: 0.9 + index * 0.08,
+                  }}
+                >
                   <td>
                     <div className="business-name-cell">
                       <div className="business-avatar">
                         {business.initials}
                       </div>
+
                       <strong>{business.name}</strong>
                     </div>
                   </td>
+
                   <td>{business.category}</td>
+
                   <td>
                     <span className="location-cell">
                       <MapPin size={13} />
                       {business.location}
                     </span>
                   </td>
+
                   <td>
                     <span
                       className={`business-status ${
@@ -444,13 +700,24 @@ function Dashboard() {
                             : 'status-review'
                       }`}
                     >
-                      {business.status === 'Verified' && <CheckCircle2 size={12} />}
-                      {business.status === 'Pending' && <Clock3 size={12} />}
-                      {business.status === 'Needs Review' && <ShieldCheck size={12} />}
+                      {business.status === 'Verified' && (
+                        <CheckCircle2 size={12} />
+                      )}
+
+                      {business.status === 'Pending' && (
+                        <Clock3 size={12} />
+                      )}
+
+                      {business.status === 'Needs Review' && (
+                        <ShieldCheck size={12} />
+                      )}
+
                       {business.status}
                     </span>
                   </td>
+
                   <td>{business.date}</td>
+
                   <td>
                     <button
                       className="table-action-btn"
@@ -460,61 +727,90 @@ function Dashboard() {
                       <ArrowUpRight size={16} />
                     </button>
                   </td>
-                </tr>
+                </motion.tr>
               ))}
             </tbody>
           </table>
         </div>
-      </section>
+      </motion.section>
 
       {/* Quick Actions */}
-      <section className="dashboard-quick-actions">
+      <motion.section
+        className="dashboard-quick-actions"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 1 }}
+      >
         <div className="quick-action-heading">
           <h3>Quick Actions</h3>
           <p>Access your frequently used tools</p>
         </div>
 
         <div className="quick-action-grid">
-          <button onClick={() => navigate('/business-research')}>
+          <motion.button
+            onClick={() => navigate('/business-research')}
+            whileHover={{ y: -4 }}
+            whileTap={{ scale: 0.98 }}
+          >
             <span className="quick-action-icon orange">
               <Search size={19} />
             </span>
+
             <span>
               <strong>Start Research</strong>
               <small>Discover new businesses</small>
             </span>
-            <ArrowRight size={16} className="quick-action-arrow" />
-          </button>
 
-          <button onClick={() => navigate('/data-verification')}>
+            <ArrowRight size={16} className="quick-action-arrow" />
+          </motion.button>
+
+          <motion.button
+            onClick={() => navigate('/data-verification')}
+            whileHover={{ y: -4 }}
+            whileTap={{ scale: 0.98 }}
+          >
             <span className="quick-action-icon teal">
               <ShieldCheck size={19} />
             </span>
+
             <span>
               <strong>Verify Data</strong>
               <small>Review business records</small>
             </span>
-            <ArrowRight size={16} className="quick-action-arrow" />
-          </button>
 
-          <button onClick={() => navigate('/reports')}>
+            <ArrowRight size={16} className="quick-action-arrow" />
+          </motion.button>
+
+          <motion.button
+            onClick={() => navigate('/reports')}
+            whileHover={{ y: -4 }}
+            whileTap={{ scale: 0.98 }}
+          >
             <span className="quick-action-icon blue">
               <Building2 size={19} />
             </span>
+
             <span>
               <strong>Generate Reports</strong>
               <small>View research reports</small>
             </span>
-            <ArrowRight size={16} className="quick-action-arrow" />
-          </button>
-        </div>
-      </section>
 
-      <div className="dashboard-demo-note">
+            <ArrowRight size={16} className="quick-action-arrow" />
+          </motion.button>
+        </div>
+      </motion.section>
+
+      {/* Demo Data Notice */}
+      <motion.div
+        className="dashboard-demo-note"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, delay: 1.1 }}
+      >
         <Clock3 size={14} />
         Dashboard figures and charts are currently sample demo data.
         Live research data will be connected during backend integration.
-      </div>
+      </motion.div>
     </div>
   )
 }

@@ -1,4 +1,6 @@
 
+import { motion } from 'framer-motion'
+
 import {
   MapPin,
   Globe,
@@ -43,48 +45,48 @@ const dataSources = [
     ],
     status: 'Not Connected',
   },
-{
-  id: 3,
-  name: 'Facebook',
-  category: 'Social Media Research',
-  description: 'Research publicly accessible business Facebook pages.',
-  icon: Users,
-  information: [
-    'Page Name',
-    'Page URL',
-    'Public Activity',
-    'Business Information',
-  ],
-  status: 'Not Connected',
-},
-{
-  id: 4,
-  name: 'Instagram',
-  category: 'Social Media Research',
-  description: 'Analyse publicly accessible business Instagram profiles.',
-  icon: Globe,
-  information: [
-    'Username',
-    'Profile URL',
-    'Public Posts',
-    'Profile Activity',
-  ],
-  status: 'Not Connected',
-},
-{
-  id: 5,
-  name: 'LinkedIn',
-  category: 'Professional Research',
-  description: 'Research publicly available company information.',
-  icon: Users,
-  information: [
-    'Company Name',
-    'Industry',
-    'Company Profile',
-    'Public Information',
-  ],
-  status: 'Not Connected',
-},
+  {
+    id: 3,
+    name: 'Facebook',
+    category: 'Social Media Research',
+    description: 'Research publicly accessible business Facebook pages.',
+    icon: Users,
+    information: [
+      'Page Name',
+      'Page URL',
+      'Public Activity',
+      'Business Information',
+    ],
+    status: 'Not Connected',
+  },
+  {
+    id: 4,
+    name: 'Instagram',
+    category: 'Social Media Research',
+    description: 'Analyse publicly accessible business Instagram profiles.',
+    icon: Globe,
+    information: [
+      'Username',
+      'Profile URL',
+      'Public Posts',
+      'Profile Activity',
+    ],
+    status: 'Not Connected',
+  },
+  {
+    id: 5,
+    name: 'LinkedIn',
+    category: 'Professional Research',
+    description: 'Research publicly available company information.',
+    icon: Users,
+    information: [
+      'Company Name',
+      'Industry',
+      'Company Profile',
+      'Public Information',
+    ],
+    status: 'Not Connected',
+  },
   {
     id: 6,
     name: 'Web Search',
@@ -101,12 +103,48 @@ const dataSources = [
   },
 ]
 
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.09,
+    },
+  },
+}
+
+const itemVariants = {
+  hidden: {
+    opacity: 0,
+    y: 22,
+    scale: 0.97,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.4,
+      ease: 'easeOut' as const,
+    },
+  },
+}
+
 export default function DataSources() {
   return (
-    <div className="data-sources-page">
+    <motion.div
+      className="data-sources-page"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+    >
 
       {/* Header */}
-      <div className="data-sources-header">
+      <motion.div
+        className="data-sources-header"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45 }}
+      >
         <div>
           <h1>Data Sources</h1>
           <p>
@@ -114,42 +152,73 @@ export default function DataSources() {
           </p>
         </div>
 
-        <div className="data-sources-header-icon">
+        <motion.div
+          className="data-sources-header-icon"
+          initial={{ scale: 0.7, rotate: -12 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{
+            type: 'spring',
+            stiffness: 180,
+            delay: 0.2,
+          }}
+        >
           <Database size={23} />
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
       {/* Overview */}
-      <div className="source-overview">
+      <motion.div
+        className="source-overview"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
 
-        <div className="source-overview-card">
+        <motion.div
+          className="source-overview-card"
+          variants={itemVariants}
+          whileHover={{ y: -5 }}
+        >
           <Database size={21} />
           <div>
             <span>Total Sources</span>
             <h2>{dataSources.length}</h2>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="source-overview-card">
+        <motion.div
+          className="source-overview-card"
+          variants={itemVariants}
+          whileHover={{ y: -5 }}
+        >
           <Plug size={21} />
           <div>
             <span>Connected Sources</span>
             <h2>0</h2>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="source-overview-card">
+        <motion.div
+          className="source-overview-card"
+          variants={itemVariants}
+          whileHover={{ y: -5 }}
+        >
           <ShieldCheck size={21} />
           <div>
             <span>Pending Integration</span>
             <h2>{dataSources.length}</h2>
           </div>
-        </div>
+        </motion.div>
 
-      </div>
+      </motion.div>
 
       {/* Source List */}
-      <section className="sources-section">
+      <motion.section
+        className="sources-section"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay: 0.2 }}
+      >
 
         <div className="sources-section-heading">
           <div>
@@ -159,28 +228,55 @@ export default function DataSources() {
             </p>
           </div>
 
-          <span className="source-count">
+          <motion.span
+            className="source-count"
+            whileHover={{ scale: 1.05 }}
+          >
             {dataSources.length} Sources
-          </span>
+          </motion.span>
         </div>
 
-        <div className="sources-grid">
+        {/* Animated Source Cards */}
+        <motion.div
+          className="sources-grid"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
 
           {dataSources.map((source) => {
             const Icon = source.icon
 
             return (
-              <div className="source-card" key={source.id}>
+              <motion.div
+                className="source-card"
+                key={source.id}
+                variants={itemVariants}
+                whileHover={{
+                  y: -6,
+                  transition: { duration: 0.2 },
+                }}
+              >
 
                 <div className="source-card-header">
 
-                  <div className="source-icon">
+                  <motion.div
+                    className="source-icon"
+                    whileHover={{
+                      scale: 1.12,
+                      rotate: -5,
+                    }}
+                    transition={{ duration: 0.2 }}
+                  >
                     <Icon size={23} />
-                  </div>
+                  </motion.div>
 
-                  <span className="source-status">
+                  <motion.span
+                    className="source-status"
+                    whileHover={{ scale: 1.05 }}
+                  >
                     {source.status}
-                  </span>
+                  </motion.span>
 
                 </div>
 
@@ -199,8 +295,18 @@ export default function DataSources() {
                   <strong>Information to Collect</strong>
 
                   <ul>
-                    {source.information.map((item) => (
-                      <li key={item}>{item}</li>
+                    {source.information.map((item, index) => (
+                      <motion.li
+                        key={item}
+                        initial={{ opacity: 0, x: -8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          duration: 0.25,
+                          delay: 0.4 + index * 0.04,
+                        }}
+                      >
+                        {item}
+                      </motion.li>
                     ))}
                   </ul>
 
@@ -210,15 +316,20 @@ export default function DataSources() {
                   <span>Integration pending</span>
                 </div>
 
-              </div>
+              </motion.div>
             )
           })}
 
-        </div>
-      </section>
+        </motion.div>
+      </motion.section>
 
       {/* Information */}
-      <div className="source-info-note">
+      <motion.div
+        className="source-info-note"
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay: 0.6 }}
+      >
         <ShieldCheck size={20} />
 
         <div>
@@ -229,8 +340,8 @@ export default function DataSources() {
             during backend development.
           </p>
         </div>
-      </div>
+      </motion.div>
 
-    </div>
+    </motion.div>
   )
 }

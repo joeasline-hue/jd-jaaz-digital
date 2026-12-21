@@ -1,4 +1,6 @@
 
+import { motion } from 'framer-motion'
+
 import {
   History,
   MapPin,
@@ -41,61 +43,165 @@ const researchHistory = [
   },
 ]
 
+const stats = [
+  {
+    title: 'Total Research',
+    value: researchHistory.length,
+    icon: History,
+  },
+  {
+    title: 'Completed',
+    value: researchHistory.filter(
+      (item) => item.status === 'Completed'
+    ).length,
+    icon: CheckCircle2,
+  },
+  {
+    title: 'Pending',
+    value: researchHistory.filter(
+      (item) => item.status === 'Pending'
+    ).length,
+    icon: Clock,
+  },
+  {
+    title: 'Failed',
+    value: researchHistory.filter(
+      (item) => item.status === 'Failed'
+    ).length,
+    icon: XCircle,
+  },
+]
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+}
+
+const itemVariants = {
+  hidden: {
+    opacity: 0,
+    y: 18,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.4,
+      ease: 'easeOut' as const,
+    },
+  },
+}
+
 export default function ResearchHistory() {
   return (
-    <div className="history-page">
-      <div className="history-header">
+    <motion.div
+      className="history-page"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+    >
+
+      {/* Page Header */}
+      <motion.div
+        className="history-header"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45 }}
+      >
         <div>
           <h1>Research History</h1>
-          <p>View and track your previous business research activities.</p>
+          <p>
+            View and track your previous business research activities.
+          </p>
         </div>
-        <div className="history-icon">
+
+        <motion.div
+          className="history-icon"
+          initial={{ scale: 0.7, rotate: -15 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{
+            type: 'spring',
+            stiffness: 180,
+            delay: 0.2,
+          }}
+        >
           <History size={22} />
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
-      <div className="history-stats">
-        <div className="history-stat-card">
-          <History size={20} />
-          <div>
-            <span>Total Research</span>
-            <h2>{researchHistory.length}</h2>
-          </div>
-        </div>
+      {/* Statistics */}
+      <motion.div
+        className="history-stats"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
+        {stats.map((stat) => {
+          const Icon = stat.icon
 
-        <div className="history-stat-card">
-          <CheckCircle2 size={20} />
-          <div>
-            <span>Completed</span>
-            <h2>{researchHistory.filter(item => item.status === 'Completed').length}</h2>
-          </div>
-        </div>
+          return (
+            <motion.div
+              className="history-stat-card"
+              key={stat.title}
+              variants={itemVariants}
+              whileHover={{
+                y: -5,
+                transition: { duration: 0.2 },
+              }}
+            >
+              <motion.div
+                whileHover={{
+                  scale: 1.12,
+                  rotate: -5,
+                }}
+                transition={{ duration: 0.2 }}
+              >
+                <Icon size={20} />
+              </motion.div>
 
-        <div className="history-stat-card">
-          <Clock size={20} />
-          <div>
-            <span>Pending</span>
-            <h2>{researchHistory.filter(item => item.status === 'Pending').length}</h2>
-          </div>
-        </div>
+              <div>
+                <span>{stat.title}</span>
+                <motion.h2
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.35 }}
+                >
+                  {stat.value}
+                </motion.h2>
+              </div>
+            </motion.div>
+          )
+        })}
+      </motion.div>
 
-        <div className="history-stat-card">
-          <XCircle size={20} />
-          <div>
-            <span>Failed</span>
-            <h2>{researchHistory.filter(item => item.status === 'Failed').length}</h2>
-          </div>
-        </div>
-      </div>
-
-      <div className="history-table-card">
-        <div className="history-table-header">
+      {/* History Table */}
+      <motion.div
+        className="history-table-card"
+        initial={{ opacity: 0, y: 22 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.25 }}
+      >
+        <motion.div
+          className="history-table-header"
+          initial={{ opacity: 0, x: -12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.4, delay: 0.35 }}
+        >
           <div>
             <h2>Previous Research Activities</h2>
             <p>History of business research requests</p>
           </div>
-          <span>{researchHistory.length} Records</span>
-        </div>
+
+          <motion.span
+            whileHover={{ scale: 1.05 }}
+          >
+            {researchHistory.length} Records
+          </motion.span>
+        </motion.div>
 
         <div className="history-table-wrapper">
           <table className="history-table">
@@ -111,41 +217,58 @@ export default function ResearchHistory() {
             </thead>
 
             <tbody>
-              {researchHistory.map(item => (
-                <tr key={item.id}>
+              {researchHistory.map((item, index) => (
+                <motion.tr
+                  key={item.id}
+                  initial={{ opacity: 0, x: -15 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: 0.4 + index * 0.1,
+                  }}
+                >
                   <td>
                     <strong>{item.name}</strong>
                   </td>
+
                   <td>
                     <span className="history-location">
                       <MapPin size={14} />
                       {item.location}
                     </span>
                   </td>
+
                   <td>
                     <span className="history-category">
                       <Building2 size={14} />
                       {item.category}
                     </span>
                   </td>
+
                   <td>
                     <span className="history-date">
                       <CalendarDays size={14} />
                       {item.date}
                     </span>
                   </td>
+
                   <td>{item.results}</td>
+
                   <td>
-                    <span className={`history-status ${item.status.toLowerCase()}`}>
+                    <motion.span
+                      className={`history-status ${item.status.toLowerCase()}`}
+                      whileHover={{ scale: 1.06 }}
+                    >
                       {item.status}
-                    </span>
+                    </motion.span>
                   </td>
-                </tr>
+                </motion.tr>
               ))}
             </tbody>
           </table>
         </div>
-      </div>
-    </div>
+      </motion.div>
+
+    </motion.div>
   )
 }

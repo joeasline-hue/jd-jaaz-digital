@@ -1,4 +1,5 @@
 
+import { motion } from 'framer-motion'
 import {
   BrainCircuit,
   Globe,
@@ -50,11 +51,48 @@ const analysisCards = [
   },
 ]
 
+const gridAnimation = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+}
+
+const cardAnimation = {
+  hidden: {
+    opacity: 0,
+    y: 22,
+    scale: 0.97,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.45,
+      ease: 'easeOut' as const,
+    },
+  },
+}
+
 export default function AIAnalysis() {
   return (
-    <div className="ai-analysis-page">
+    <motion.div
+      className="ai-analysis-page"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+    >
 
-      <div className="page-heading">
+      {/* Page Heading */}
+      <motion.div
+        className="page-heading"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
         <div>
           <h2>AI Research & Analysis</h2>
           <p>
@@ -62,12 +100,27 @@ export default function AIAnalysis() {
             opportunities for JD Digital.
           </p>
         </div>
-      </div>
+      </motion.div>
 
-      <div className="ai-analysis-overview">
-        <div className="ai-overview-icon">
+      {/* AI Overview */}
+      <motion.div
+        className="ai-analysis-overview"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.15 }}
+      >
+        <motion.div
+          className="ai-overview-icon"
+          initial={{ scale: 0.7, rotate: -12 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{
+            type: 'spring',
+            stiffness: 180,
+            delay: 0.25,
+          }}
+        >
           <BrainCircuit size={28} />
-        </div>
+        </motion.div>
 
         <div>
           <h3>AI Business Intelligence</h3>
@@ -79,30 +132,54 @@ export default function AIAnalysis() {
             Frontend Demo – AI Not Connected
           </span>
         </div>
-      </div>
+      </motion.div>
 
-      <div className="ai-analysis-grid">
+      {/* Analysis Cards */}
+      <motion.div
+        className="ai-analysis-grid"
+        variants={gridAnimation}
+        initial="hidden"
+        animate="visible"
+      >
         {analysisCards.map((card) => {
           const Icon = card.icon
 
           return (
-            <div className="ai-analysis-card" key={card.title}>
-              <div className="ai-card-icon">
+            <motion.div
+              className="ai-analysis-card"
+              key={card.title}
+              variants={cardAnimation}
+              whileHover={{
+                y: -6,
+                transition: { duration: 0.2 },
+              }}
+            >
+              <motion.div
+                className="ai-card-icon"
+                whileHover={{
+                  scale: 1.1,
+                  rotate: -5,
+                }}
+                transition={{ duration: 0.2 }}
+              >
                 <Icon size={22} />
-              </div>
+              </motion.div>
 
               <h3>{card.title}</h3>
 
               <p>{card.description}</p>
 
-              <span className="ai-card-status">
+              <motion.span
+                className="ai-card-status"
+                whileHover={{ scale: 1.04 }}
+              >
                 {card.status}
-              </span>
-            </div>
+              </motion.span>
+            </motion.div>
           )
         })}
-      </div>
+      </motion.div>
 
-    </div>
+    </motion.div>
   )
 }

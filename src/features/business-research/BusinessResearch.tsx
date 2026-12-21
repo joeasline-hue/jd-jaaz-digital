@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import {
   Search,
   MapPin,
@@ -62,10 +63,20 @@ export default function BusinessResearch() {
   }
 
   return (
-    <div className="business-research-page">
+    <motion.div
+      className="business-research-page"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+    >
 
       {/* Page Header */}
-      <div className="research-page-header">
+      <motion.div
+        className="research-page-header"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
         <div>
           <div className="research-eyebrow">
             <Sparkles size={14} />
@@ -78,15 +89,23 @@ export default function BusinessResearch() {
             Discover businesses and collect publicly available business information.
           </p>
         </div>
-      </div>
+      </motion.div>
 
       {/* Research Form Card */}
-      <section className="research-card">
+      <motion.section
+        className="research-card"
+        initial={{ opacity: 0, y: 25 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay: 0.12 }}
+      >
 
         <div className="research-card-header">
-          <div className="research-card-icon">
+          <motion.div
+            className="research-card-icon"
+            whileHover={{ scale: 1.08, rotate: -4 }}
+          >
             <Search size={21} />
-          </div>
+          </motion.div>
 
           <div>
             <h2>Start New Research</h2>
@@ -105,7 +124,12 @@ export default function BusinessResearch() {
           <div className="research-form-grid">
 
             {/* Business Location */}
-            <div className="form-group">
+            <motion.div
+              className="form-group"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+            >
               <label htmlFor="business-location">
                 Business Location
                 <span className="required-star">*</span>
@@ -128,13 +152,27 @@ export default function BusinessResearch() {
                 />
               </div>
 
-              {errors.location && (
-                <span className="field-error">{errors.location}</span>
-              )}
-            </div>
+              <AnimatePresence>
+                {errors.location && (
+                  <motion.span
+                    className="field-error"
+                    initial={{ opacity: 0, height: 0, y: -5 }}
+                    animate={{ opacity: 1, height: 'auto', y: 0 }}
+                    exit={{ opacity: 0, height: 0 }}
+                  >
+                    {errors.location}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </motion.div>
 
             {/* Business Category */}
-            <div className="form-group">
+            <motion.div
+              className="form-group"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+            >
               <label htmlFor="business-category">
                 Business Category
                 <span className="required-star">*</span>
@@ -157,13 +195,27 @@ export default function BusinessResearch() {
                 />
               </div>
 
-              {errors.category && (
-                <span className="field-error">{errors.category}</span>
-              )}
-            </div>
+              <AnimatePresence>
+                {errors.category && (
+                  <motion.span
+                    className="field-error"
+                    initial={{ opacity: 0, height: 0, y: -5 }}
+                    animate={{ opacity: 1, height: 'auto', y: 0 }}
+                    exit={{ opacity: 0, height: 0 }}
+                  >
+                    {errors.category}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </motion.div>
 
             {/* Maximum Results */}
-            <div className="form-group">
+            <motion.div
+              className="form-group"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+            >
               <label htmlFor="maximum-results">
                 Maximum Results
                 <span className="required-star">*</span>
@@ -187,18 +239,23 @@ export default function BusinessResearch() {
               <span className="field-hint">
                 Select the maximum number of businesses.
               </span>
-            </div>
+            </motion.div>
 
           </div>
 
           {/* Information */}
-          <div className="research-info">
+          <motion.div
+            className="research-info"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.45 }}
+          >
             <Info size={16} />
             <p>
               Only publicly available business information will be considered
               when live research integration is enabled.
             </p>
-          </div>
+          </motion.div>
 
           {/* Actions */}
           <div className="research-form-footer">
@@ -206,10 +263,13 @@ export default function BusinessResearch() {
               <span className="required-star">*</span> Required fields
             </span>
 
-            <button
+            <motion.button
               type="submit"
               className="research-submit-btn"
               disabled={isLoading}
+              whileHover={!isLoading ? { scale: 1.025, y: -2 } : {}}
+              whileTap={!isLoading ? { scale: 0.97 } : {}}
+              transition={{ duration: 0.18 }}
             >
               {isLoading ? (
                 <>
@@ -222,22 +282,35 @@ export default function BusinessResearch() {
                   Start Research
                 </>
               )}
-            </button>
+            </motion.button>
           </div>
 
           {/* Success */}
-          {success && (
-            <div className="research-success">
-              <CheckCircle2 size={18} />
-              <span>{success}</span>
-            </div>
-          )}
+          <AnimatePresence>
+            {success && (
+              <motion.div
+                className="research-success"
+                initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3 }}
+              >
+                <CheckCircle2 size={18} />
+                <span>{success}</span>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
         </form>
-      </section>
+      </motion.section>
 
       {/* Results */}
-      <div className="research-results-section">
+      <motion.div
+        className="research-results-section"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay: 0.3 }}
+      >
         <div className="results-heading">
           <div>
             <h2>Research Results</h2>
@@ -246,14 +319,20 @@ export default function BusinessResearch() {
         </div>
 
         <ResearchResults businesses={businesses} />
-      </div>
+      </motion.div>
 
-      <div className="research-demo-note">
+      {/* Demo Notice */}
+      <motion.div
+        className="research-demo-note"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.6 }}
+      >
         <Info size={14} />
         Frontend demo mode: research requests are simulated. Live business
         collection will be connected during backend integration.
-      </div>
+      </motion.div>
 
-    </div>
+    </motion.div>
   )
 }

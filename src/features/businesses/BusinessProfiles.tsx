@@ -1,4 +1,5 @@
 
+import { motion } from 'framer-motion'
 import {
   Building2,
   Phone,
@@ -152,12 +153,40 @@ const profileSections = [
   },
 ]
 
+const sectionContainer = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.08,
+    },
+  },
+}
+
+const sectionAnimation = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4 },
+  },
+}
+
 export default function BusinessProfiles() {
   return (
-    <div className="business-profiles-page">
+    <motion.div
+      className="business-profiles-page"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+    >
 
       {/* Page Header */}
-      <div className="profile-header">
+      <motion.div
+        className="profile-header"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
         <div>
           <h2>Business Profiles</h2>
           <p>
@@ -166,46 +195,82 @@ export default function BusinessProfiles() {
           </p>
         </div>
 
-        <span className="profile-status">
+        <motion.span
+          className="profile-status"
+          whileHover={{ scale: 1.04 }}
+        >
           <ShieldCheck size={16} />
           {businessProfile.status}
-        </span>
-      </div>
+        </motion.span>
+      </motion.div>
 
       {/* Business Information */}
-      <div className="profile-sections">
+      <motion.div
+        className="profile-sections"
+        variants={sectionContainer}
+        initial="hidden"
+        animate="visible"
+      >
         {profileSections.map((section) => {
           const SectionIcon = section.icon
 
           return (
-            <div className="profile-section" key={section.title}>
+            <motion.div
+              className="profile-section"
+              key={section.title}
+              variants={sectionAnimation}
+              whileHover={{
+                y: -3,
+                transition: { duration: 0.2 },
+              }}
+            >
 
               <h3>
-                <SectionIcon size={19} />
+                <motion.span
+                  style={{ display: 'inline-flex' }}
+                  whileHover={{ rotate: -6, scale: 1.1 }}
+                >
+                  <SectionIcon size={19} />
+                </motion.span>
+
                 {section.title}
               </h3>
 
               <div className="profile-fields">
-                {section.items.map(([label, value]) => (
-                  <div className="profile-field" key={label}>
+                {section.items.map(([label, value], index) => (
+                  <motion.div
+                    className="profile-field"
+                    key={label}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.3,
+                      delay: index * 0.025,
+                    }}
+                  >
                     <span>{label}</span>
                     <span>{value}</span>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
 
-            </div>
+            </motion.div>
           )
         })}
-      </div>
+      </motion.div>
 
       {/* Demo Disclaimer */}
-      <p className="profile-disclaimer">
+      <motion.p
+        className="profile-disclaimer"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.7 }}
+      >
         Note: This is sample frontend data for demonstration.
         Actual business information and verification will be
         connected during backend integration.
-      </p>
+      </motion.p>
 
-    </div>
+    </motion.div>
   )
 }

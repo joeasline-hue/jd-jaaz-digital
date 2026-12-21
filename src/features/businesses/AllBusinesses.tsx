@@ -1,5 +1,6 @@
 
 import { useMemo, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import {
   Search,
   Filter,
@@ -47,6 +48,24 @@ const demoBusinesses: Business[] = [
   },
 ]
 
+const containerAnimation = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.09,
+    },
+  },
+}
+
+const itemAnimation = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4 },
+  },
+}
+
 export default function AllBusinesses() {
   const [businesses] = useState<Business[]>(demoBusinesses)
 
@@ -56,6 +75,14 @@ export default function AllBusinesses() {
 
   const [currentPage, setCurrentPage] = useState(1)
   const [pageSize, setPageSize] = useState(10)
+
+  const verifiedCount = businesses.filter(
+    (b) => b.status === 'Verified'
+  ).length
+
+  const pendingCount = businesses.filter(
+    (b) => b.status === 'Pending'
+  ).length
 
   // Search, Filter and Sorting
   const filteredBusinesses = useMemo(() => {
@@ -122,39 +149,67 @@ export default function AllBusinesses() {
   }
 
   return (
-    <div className="all-businesses-page">
+    <motion.div
+      className="all-businesses-page"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+    >
 
       {/* Page Heading */}
-      <div className="page-heading">
+      <motion.div
+        className="page-heading"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45 }}
+      >
         <h1>All Businesses</h1>
         <p>View and manage all collected business records.</p>
-      </div>
+      </motion.div>
 
       {/* Statistics */}
-      <div className="results-stats">
-        <div className="result-card">
+      <motion.div
+        className="results-stats"
+        variants={containerAnimation}
+        initial="hidden"
+        animate="visible"
+      >
+        <motion.div
+          className="result-card"
+          variants={itemAnimation}
+          whileHover={{ y: -5 }}
+        >
           <Building2 size={20} />
           <span>Total Businesses</span>
           <strong>{businesses.length}</strong>
-        </div>
+        </motion.div>
 
-        <div className="result-card">
+        <motion.div
+          className="result-card"
+          variants={itemAnimation}
+          whileHover={{ y: -5 }}
+        >
           <span>Verified</span>
-          <strong>
-            {businesses.filter((b) => b.status === 'Verified').length}
-          </strong>
-        </div>
+          <strong>{verifiedCount}</strong>
+        </motion.div>
 
-        <div className="result-card">
+        <motion.div
+          className="result-card"
+          variants={itemAnimation}
+          whileHover={{ y: -5 }}
+        >
           <span>Pending</span>
-          <strong>
-            {businesses.filter((b) => b.status === 'Pending').length}
-          </strong>
-        </div>
-      </div>
+          <strong>{pendingCount}</strong>
+        </motion.div>
+      </motion.div>
 
       {/* Toolbar */}
-      <div className="results-toolbar">
+      <motion.div
+        className="results-toolbar"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+      >
 
         <div className="results-search">
           <Search size={18} />
@@ -199,19 +254,26 @@ export default function AllBusinesses() {
           <option value="za">Name: Z to A</option>
         </select>
 
-        <button
+        <motion.button
           type="button"
           className="reset-button"
           onClick={handleReset}
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.96 }}
         >
           <RotateCcw size={16} />
           Reset
-        </button>
+        </motion.button>
 
-      </div>
+      </motion.div>
 
       {/* Business Table */}
-      <div className="results-table-wrapper">
+      <motion.div
+        className="results-table-wrapper"
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay: 0.3 }}
+      >
         <table className="results-table">
 
           <thead>
@@ -226,52 +288,74 @@ export default function AllBusinesses() {
           </thead>
 
           <tbody>
-            {paginatedBusinesses.length > 0 ? (
-              paginatedBusinesses.map((business) => (
-                <tr key={business.id}>
+            <AnimatePresence mode="wait">
+              {paginatedBusinesses.length > 0 ? (
+                paginatedBusinesses.map((business, index) => (
+                  <motion.tr
+                    key={business.id}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 12 }}
+                    transition={{
+                      duration: 0.3,
+                      delay: index * 0.06,
+                    }}
+                  >
 
-                  <td>
-                    <strong>{business.name}</strong>
+                    <td>
+                      <strong>{business.name}</strong>
+                    </td>
+
+                    <td>{business.category}</td>
+
+                    <td>{business.city || 'Not Available'}</td>
+
+                    <td>
+                      <Globe size={14} />
+                      {business.website}
+                    </td>
+
+                    <td>
+                      <Phone size={14} />
+                      {business.phone}
+                    </td>
+
+                    <td>
+                      <motion.span
+                        className={`status ${business.status.toLowerCase()}`}
+                        whileHover={{ scale: 1.06 }}
+                      >
+                        {business.status}
+                      </motion.span>
+                    </td>
+
+                  </motion.tr>
+                ))
+              ) : (
+                <motion.tr
+                  key="empty"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                >
+                  <td colSpan={6} className="empty-results">
+                    No businesses found.
                   </td>
-
-                  <td>{business.category}</td>
-
-                  <td>{business.city || 'Not Available'}</td>
-
-                  <td>
-                    <Globe size={14} />
-                    {business.website}
-                  </td>
-
-                  <td>
-                    <Phone size={14} />
-                    {business.phone}
-                  </td>
-
-                  <td>
-                    <span
-                      className={`status ${business.status.toLowerCase()}`}
-                    >
-                      {business.status}
-                    </span>
-                  </td>
-
-                </tr>
-              ))
-            ) : (
-              <tr>
-                <td colSpan={6} className="empty-results">
-                  No businesses found.
-                </td>
-              </tr>
-            )}
+                </motion.tr>
+              )}
+            </AnimatePresence>
           </tbody>
 
         </table>
-      </div>
+      </motion.div>
 
       {/* Pagination Information */}
-      <div className="business-pagination">
+      <motion.div
+        className="business-pagination"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.4 }}
+      >
 
         <div className="pagination-info">
           Showing <strong>{startRecord}-{endRecord}</strong> of{' '}
@@ -292,34 +376,38 @@ export default function AllBusinesses() {
             <option value={50}>50 / page</option>
           </select>
 
-          <button
+          <motion.button
             type="button"
             className="pagination-button"
             disabled={safePage <= 1}
-            onClick={() => setCurrentPage(safePage - 1)}
+            whileHover={safePage > 1 ? { scale: 1.04 } : {}}
+            whileTap={safePage > 1 ? { scale: 0.96 } : {}}
+            onClick={() => setCurrentPage(Math.max(1, safePage - 1))}
           >
             <ChevronLeft size={16} />
             Previous
-          </button>
+          </motion.button>
 
           <span className="page-number">
             {safePage} / {Math.max(totalPages, 1)}
           </span>
 
-          <button
+          <motion.button
             type="button"
             className="pagination-button"
             disabled={safePage >= totalPages}
+            whileHover={safePage < totalPages ? { scale: 1.04 } : {}}
+            whileTap={safePage < totalPages ? { scale: 0.96 } : {}}
             onClick={() => setCurrentPage(safePage + 1)}
           >
             Next
             <ChevronRight size={16} />
-          </button>
+          </motion.button>
 
         </div>
 
-      </div>
+      </motion.div>
 
-    </div>
+    </motion.div>
   )
 }

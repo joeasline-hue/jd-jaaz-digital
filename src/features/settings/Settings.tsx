@@ -1,5 +1,7 @@
 
 import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+
 import {
   Settings2,
   Palette,
@@ -11,6 +13,18 @@ import {
 } from 'lucide-react'
 
 import './settings.css'
+
+const sectionVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.4,
+      ease: 'easeOut' as const,
+    },
+  },
+}
 
 export default function Settings() {
   const [emailNotifications, setEmailNotifications] = useState(true)
@@ -34,20 +48,46 @@ export default function Settings() {
   }
 
   return (
-    <div className="settings-page">
+    <motion.div
+      className="settings-page"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+    >
 
-      <div className="settings-header">
+      {/* Header */}
+      <motion.div
+        className="settings-header"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45 }}
+      >
         <div>
           <h1>Settings</h1>
           <p>Manage your application preferences and configurations.</p>
         </div>
-        <Settings2 size={25} />
-      </div>
+
+        <motion.div
+          whileHover={{ rotate: 30, scale: 1.1 }}
+          transition={{ duration: 0.2 }}
+        >
+          <Settings2 size={25} />
+        </motion.div>
+      </motion.div>
 
       {/* Appearance */}
-      <section className="settings-card">
+      <motion.section
+        className="settings-card"
+        variants={sectionVariants}
+        initial="hidden"
+        animate="visible"
+        transition={{ delay: 0.1 }}
+        whileHover={{ y: -3 }}
+      >
         <div className="settings-section-title">
-          <Palette size={20} />
+          <motion.div whileHover={{ rotate: -8, scale: 1.1 }}>
+            <Palette size={20} />
+          </motion.div>
           <div>
             <h2>Appearance</h2>
             <p>Manage application theme and visual preferences.</p>
@@ -69,12 +109,21 @@ export default function Settings() {
           </div>
           <span className="settings-value">Active</span>
         </div>
-      </section>
+      </motion.section>
 
       {/* Notifications */}
-      <section className="settings-card">
+      <motion.section
+        className="settings-card"
+        variants={sectionVariants}
+        initial="hidden"
+        animate="visible"
+        transition={{ delay: 0.2 }}
+        whileHover={{ y: -3 }}
+      >
         <div className="settings-section-title">
-          <Bell size={20} />
+          <motion.div whileHover={{ rotate: 10, scale: 1.1 }}>
+            <Bell size={20} />
+          </motion.div>
           <div>
             <h2>Notifications</h2>
             <p>Control application notification preferences.</p>
@@ -125,12 +174,21 @@ export default function Settings() {
             }}
           />
         </div>
-      </section>
+      </motion.section>
 
       {/* Research Preferences */}
-      <section className="settings-card">
+      <motion.section
+        className="settings-card"
+        variants={sectionVariants}
+        initial="hidden"
+        animate="visible"
+        transition={{ delay: 0.3 }}
+        whileHover={{ y: -3 }}
+      >
         <div className="settings-section-title">
-          <Database size={20} />
+          <motion.div whileHover={{ scale: 1.12 }}>
+            <Database size={20} />
+          </motion.div>
           <div>
             <h2>Research Preferences</h2>
             <p>Configure default business research options.</p>
@@ -174,12 +232,21 @@ export default function Settings() {
             <option value="Monthly">Monthly</option>
           </select>
         </div>
-      </section>
+      </motion.section>
 
       {/* Data & Privacy */}
-      <section className="settings-card">
+      <motion.section
+        className="settings-card"
+        variants={sectionVariants}
+        initial="hidden"
+        animate="visible"
+        transition={{ delay: 0.4 }}
+        whileHover={{ y: -3 }}
+      >
         <div className="settings-section-title">
-          <ShieldCheck size={20} />
+          <motion.div whileHover={{ scale: 1.12 }}>
+            <ShieldCheck size={20} />
+          </motion.div>
           <div>
             <h2>Data & Privacy</h2>
             <p>Information about business data management.</p>
@@ -201,38 +268,61 @@ export default function Settings() {
           </div>
           <span className="settings-value">Not Available</span>
         </div>
-      </section>
+      </motion.section>
 
       {/* Actions */}
-      <div className="settings-actions">
-        {saved && (
-          <span className="settings-success">
-            Settings saved in this demo.
-          </span>
-        )}
+      <motion.div
+        className="settings-actions"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5 }}
+      >
+        <AnimatePresence mode="wait">
+          {saved && (
+            <motion.span
+              className="settings-success"
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -10 }}
+            >
+              Settings saved in this demo.
+            </motion.span>
+          )}
+        </AnimatePresence>
 
-        <button
+        <motion.button
+          type="button"
           className="settings-reset-button"
           onClick={handleReset}
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.96 }}
         >
           <RotateCcw size={16} />
           Reset
-        </button>
+        </motion.button>
 
-        <button
+        <motion.button
+          type="button"
           className="settings-save-button"
           onClick={handleSave}
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.96 }}
         >
           <Save size={16} />
           Save Changes
-        </button>
-      </div>
+        </motion.button>
+      </motion.div>
 
-      <p className="settings-disclaimer">
+      <motion.p
+        className="settings-disclaimer"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.6 }}
+      >
         Settings are currently managed in frontend demo state.
         Permanent storage will be implemented during backend development.
-      </p>
+      </motion.p>
 
-    </div>
+    </motion.div>
   )
 }

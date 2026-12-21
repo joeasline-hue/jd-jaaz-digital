@@ -1,4 +1,6 @@
 
+import { motion } from 'framer-motion'
+
 import {
   ShieldCheck,
   CheckCircle2,
@@ -41,11 +43,46 @@ const verificationRecords = [
   },
 ]
 
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+}
+
+const itemVariants = {
+  hidden: {
+    opacity: 0,
+    y: 20,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.4,
+      ease: 'easeOut' as const,
+    },
+  },
+}
+
 export default function DataVerification() {
   return (
-    <div className="verification-page">
+    <motion.div
+      className="verification-page"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+    >
 
-      <div className="page-heading">
+      {/* Page Heading */}
+      <motion.div
+        className="page-heading"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
         <div>
           <h2>Data Verification</h2>
           <p>
@@ -53,40 +90,77 @@ export default function DataVerification() {
             and identify data quality issues.
           </p>
         </div>
-      </div>
+      </motion.div>
 
-      <div className="verification-stats">
+      {/* Verification Statistics */}
+      <motion.div
+        className="verification-stats"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
         {verificationStats.map((stat) => {
           const Icon = stat.icon
 
           return (
-            <div className="verification-stat-card" key={stat.title}>
-              <div className="verification-stat-icon">
+            <motion.div
+              className="verification-stat-card"
+              key={stat.title}
+              variants={itemVariants}
+              whileHover={{
+                y: -5,
+                transition: { duration: 0.2 },
+              }}
+            >
+              <motion.div
+                className="verification-stat-icon"
+                whileHover={{
+                  scale: 1.12,
+                  rotate: -5,
+                }}
+                transition={{ duration: 0.2 }}
+              >
                 <Icon size={21} />
-              </div>
+              </motion.div>
 
               <div>
                 <p>{stat.title}</p>
                 <h3>{stat.value}</h3>
               </div>
-            </div>
+            </motion.div>
           )
         })}
-      </div>
+      </motion.div>
 
-      <div className="verification-table-card">
+      {/* Verification Table */}
+      <motion.div
+        className="verification-table-card"
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay: 0.25 }}
+      >
 
-        <div className="verification-table-heading">
+        <motion.div
+          className="verification-table-heading"
+          initial={{ opacity: 0, x: -12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.4, delay: 0.35 }}
+        >
           <div>
             <h3>Verification Records</h3>
             <p>Business data quality overview</p>
           </div>
 
-          <button className="verification-filter" type="button">
+          <motion.button
+            className="verification-filter"
+            type="button"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+          >
             <Search size={16} />
             Review Records
-          </button>
-        </div>
+          </motion.button>
+        </motion.div>
 
         <div className="verification-table-wrapper">
           <table className="verification-table">
@@ -102,14 +176,22 @@ export default function DataVerification() {
             </thead>
 
             <tbody>
-              {verificationRecords.map((record) => (
-                <tr key={record.name}>
+              {verificationRecords.map((record, index) => (
+                <motion.tr
+                  key={record.name}
+                  initial={{ opacity: 0, x: -15 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: 0.4 + index * 0.1,
+                  }}
+                >
                   <td>{record.name}</td>
                   <td>{record.source}</td>
                   <td>{record.website}</td>
                   <td>{record.phone}</td>
                   <td>
-                    <span
+                    <motion.span
                       className={`verification-status ${
                         record.status === 'Verified'
                           ? 'verified'
@@ -117,33 +199,45 @@ export default function DataVerification() {
                             ? 'pending'
                             : 'issue'
                       }`}
+                      whileHover={{ scale: 1.05 }}
                     >
                       {record.status}
-                    </span>
+                    </motion.span>
                   </td>
                   <td>
-                    <button
+                    <motion.button
                       className="verification-action"
                       type="button"
                       title="View record"
+                      whileHover={{
+                        scale: 1.12,
+                        rotate: 5,
+                      }}
+                      whileTap={{ scale: 0.9 }}
                     >
                       <ExternalLink size={16} />
-                    </button>
+                    </motion.button>
                   </td>
-                </tr>
+                </motion.tr>
               ))}
             </tbody>
           </table>
         </div>
 
-      </div>
+      </motion.div>
 
-      <p className="verification-note">
+      {/* Demo Notice */}
+      <motion.p
+        className="verification-note"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.7 }}
+      >
         Note: Sample frontend data for demonstration.
         Actual source verification will be implemented
         during backend integration.
-      </p>
+      </motion.p>
 
-    </div>
+    </motion.div>
   )
 }
