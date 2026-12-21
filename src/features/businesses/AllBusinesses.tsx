@@ -1,6 +1,7 @@
 
 import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
 import {
   Search,
   Filter,
@@ -10,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
   RotateCcw,
+  ExternalLink,
 } from 'lucide-react'
 
 import type { Business } from '../../types/business'
@@ -51,9 +53,7 @@ const demoBusinesses: Business[] = [
 const containerAnimation = {
   hidden: {},
   visible: {
-    transition: {
-      staggerChildren: 0.09,
-    },
+    transition: { staggerChildren: 0.09 },
   },
 }
 
@@ -67,24 +67,23 @@ const itemAnimation = {
 }
 
 export default function AllBusinesses() {
-  const [businesses] = useState<Business[]>(demoBusinesses)
+  const navigate = useNavigate()
 
+  const [businesses] = useState<Business[]>(demoBusinesses)
   const [searchTerm, setSearchTerm] = useState('')
   const [statusFilter, setStatusFilter] = useState('All')
   const [sortOrder, setSortOrder] = useState('az')
-
   const [currentPage, setCurrentPage] = useState(1)
   const [pageSize, setPageSize] = useState(10)
 
   const verifiedCount = businesses.filter(
-    (b) => b.status === 'Verified'
+    (b) => b.status === 'Verified',
   ).length
 
   const pendingCount = businesses.filter(
-    (b) => b.status === 'Pending'
+    (b) => b.status === 'Pending',
   ).length
 
-  // Search, Filter and Sorting
   const filteredBusinesses = useMemo(() => {
     let result = businesses.filter((business) => {
       const search = searchTerm.toLowerCase().trim()
@@ -116,19 +115,18 @@ export default function AllBusinesses() {
     return result
   }, [businesses, searchTerm, statusFilter, sortOrder])
 
-  // Pagination
   const totalPages = Math.ceil(filteredBusinesses.length / pageSize)
 
   const safePage = Math.min(
     currentPage,
-    Math.max(totalPages, 1)
+    Math.max(totalPages, 1),
   )
 
   const startIndex = (safePage - 1) * pageSize
 
   const paginatedBusinesses = filteredBusinesses.slice(
     startIndex,
-    startIndex + pageSize
+    startIndex + pageSize,
   )
 
   const startRecord =
@@ -136,16 +134,21 @@ export default function AllBusinesses() {
 
   const endRecord = Math.min(
     startIndex + pageSize,
-    filteredBusinesses.length
+    filteredBusinesses.length,
   )
 
-  // Reset Filters
   const handleReset = () => {
     setSearchTerm('')
     setStatusFilter('All')
     setSortOrder('az')
     setCurrentPage(1)
     setPageSize(10)
+  }
+
+  const openBusinessProfile = (business: Business) => {
+    navigate('/business-profiles', {
+      state: { business },
+    })
   }
 
   return (
@@ -155,7 +158,6 @@ export default function AllBusinesses() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4 }}
     >
-
       {/* Page Heading */}
       <motion.div
         className="page-heading"
@@ -189,6 +191,7 @@ export default function AllBusinesses() {
           variants={itemAnimation}
           whileHover={{ y: -5 }}
         >
+          <ShieldCheckIcon />
           <span>Verified</span>
           <strong>{verifiedCount}</strong>
         </motion.div>
@@ -210,10 +213,8 @@ export default function AllBusinesses() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
       >
-
         <div className="results-search">
           <Search size={18} />
-
           <input
             type="text"
             placeholder="Search business name, category or city..."
@@ -227,7 +228,6 @@ export default function AllBusinesses() {
 
         <div className="results-filter">
           <Filter size={18} />
-
           <select
             value={statusFilter}
             onChange={(e) => {
@@ -264,7 +264,6 @@ export default function AllBusinesses() {
           <RotateCcw size={16} />
           Reset
         </motion.button>
-
       </motion.div>
 
       {/* Business Table */}
@@ -275,7 +274,6 @@ export default function AllBusinesses() {
         transition={{ duration: 0.45, delay: 0.3 }}
       >
         <table className="results-table">
-
           <thead>
             <tr>
               <th>Business Name</th>
@@ -284,6 +282,7 @@ export default function AllBusinesses() {
               <th>Website</th>
               <th>Phone</th>
               <th>Status</th>
+              <th>Profile</th>
             </tr>
           </thead>
 
@@ -301,9 +300,15 @@ export default function AllBusinesses() {
                       delay: index * 0.06,
                     }}
                   >
-
                     <td>
-                      <strong>{business.name}</strong>
+                      <button
+                        type="button"
+                        className="business-profile-link"
+                        onClick={() => openBusinessProfile(business)}
+                      >
+                        {business.name}
+                        <ExternalLink size={13} />
+                      </button>
                     </td>
 
                     <td>{business.category}</td>
@@ -329,6 +334,15 @@ export default function AllBusinesses() {
                       </motion.span>
                     </td>
 
+                    <td>
+                      <button
+                        type="button"
+                        className="view-profile-btn"
+                        onClick={() => openBusinessProfile(business)}
+                      >
+                        View Profile
+                      </button>
+                    </td>
                   </motion.tr>
                 ))
               ) : (
@@ -338,32 +352,29 @@ export default function AllBusinesses() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                 >
-                  <td colSpan={6} className="empty-results">
+                  <td colSpan={7} className="empty-results">
                     No businesses found.
                   </td>
                 </motion.tr>
               )}
             </AnimatePresence>
           </tbody>
-
         </table>
       </motion.div>
 
-      {/* Pagination Information */}
+      {/* Pagination */}
       <motion.div
         className="business-pagination"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.4 }}
       >
-
         <div className="pagination-info">
           Showing <strong>{startRecord}-{endRecord}</strong> of{' '}
           <strong>{filteredBusinesses.length}</strong> businesses
         </div>
 
         <div className="pagination-actions">
-
           <select
             value={pageSize}
             onChange={(e) => {
@@ -380,8 +391,6 @@ export default function AllBusinesses() {
             type="button"
             className="pagination-button"
             disabled={safePage <= 1}
-            whileHover={safePage > 1 ? { scale: 1.04 } : {}}
-            whileTap={safePage > 1 ? { scale: 0.96 } : {}}
             onClick={() => setCurrentPage(Math.max(1, safePage - 1))}
           >
             <ChevronLeft size={16} />
@@ -396,18 +405,17 @@ export default function AllBusinesses() {
             type="button"
             className="pagination-button"
             disabled={safePage >= totalPages}
-            whileHover={safePage < totalPages ? { scale: 1.04 } : {}}
-            whileTap={safePage < totalPages ? { scale: 0.96 } : {}}
             onClick={() => setCurrentPage(safePage + 1)}
           >
             Next
             <ChevronRight size={16} />
           </motion.button>
-
         </div>
-
       </motion.div>
-
     </motion.div>
   )
+}
+
+function ShieldCheckIcon() {
+  return <Building2 size={20} />
 }

@@ -1,5 +1,8 @@
 
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import type { ElementType } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { useLocation, useNavigate } from 'react-router-dom'
 import {
   Building2,
   Phone,
@@ -10,168 +13,241 @@ import {
   Users,
   Lightbulb,
   ShieldCheck,
+  Pencil,
+  Save,
+  X,
+  ArrowLeft,
 } from 'lucide-react'
 
+import type { Business } from '../../types/business'
 import './business-profiles.css'
 
-const businessProfile = {
+interface ProfileSection {
+  title: string
+  icon: ElementType
+  items: [string, string][]
+}
+
+const initialBusinessProfile = {
   name: 'ABC Digital Solutions',
   category: 'Digital Marketing Agency',
   description: 'Digital marketing and web development company.',
   status: 'Pending Verification',
 }
 
-const profileSections = [
-  {
-    title: 'Basic Business Information',
-    icon: Building2,
-    items: [
-      ['Company Name', businessProfile.name],
-      ['Business Category', businessProfile.category],
-      ['Sub Category', 'Digital Marketing'],
-      ['Business Description', businessProfile.description],
-      ['Business Type', 'Service Provider'],
-      ['Year Established', 'Not Available'],
-      ['Company Size', 'Not Available'],
-      ['Employee Count', 'Not Available'],
-    ],
-  },
-  {
-    title: 'Contact Information',
-    icon: Phone,
-    items: [
-      ['Primary Phone', 'Not Available'],
-      ['Alternate Phone', 'Not Available'],
-      ['Email Address', 'Not Available'],
-      ['Website', 'Not Available'],
-      ['Contact Person', 'Not Available'],
-      ['WhatsApp', 'Not Available'],
-      ['Customer Support', 'Not Available'],
-      ['Enquiry URL', 'Not Available'],
-    ],
-  },
-  {
-    title: 'Business Location',
-    icon: MapPin,
-    items: [
-      ['Country', 'India'],
-      ['State', 'Tamil Nadu'],
-      ['City', 'Tiruchirappalli'],
-      ['Locality', 'Not Available'],
-      ['Full Address', 'Not Available'],
-      ['Postal Code', 'Not Available'],
-      ['Google Maps Link', 'Not Available'],
-      ['Branches', 'Not Available'],
-    ],
-  },
-  {
-    title: 'Online Presence',
-    icon: Globe,
-    items: [
-      ['Website', 'Not Available'],
-      ['LinkedIn', 'Not Available'],
-      ['Facebook', 'Not Available'],
-      ['Instagram', 'Not Available'],
-      ['YouTube', 'Not Available'],
-      ['X / Twitter', 'Not Available'],
-      ['Website Quality', 'Pending Verification'],
-      ['Online Presence Summary', 'Pending Verification'],
-    ],
-  },
-  {
-    title: 'Business Reputation',
-    icon: Star,
-    items: [
-      ['Google Rating', 'Not Available'],
-      ['Google Reviews', 'Not Available'],
-      ['Justdial Rating', 'Not Available'],
-      ['IndiaMART Rating', 'Not Available'],
-      ['Positive Feedback', 'Not Available'],
-      ['Negative Feedback', 'Not Available'],
-      ['Overall Reputation', 'Pending Verification'],
-    ],
-  },
-  {
-    title: 'Business Operations',
-    icon: Briefcase,
-    items: [
-      ['Business Hours', 'Not Available'],
-      ['Working Days', 'Not Available'],
-      ['Business Status', 'Not Available'],
-      ['Services Offered', 'Not Available'],
-      ['Product Categories', 'Not Available'],
-      ['Service Locations', 'Not Available'],
-      ['Delivery / Shipping', 'Not Available'],
-      ['Certifications', 'Not Available'],
-    ],
-  },
-  {
-    title: 'Company & Decision-Maker Information',
-    icon: Users,
-    items: [
-      ['Founder', 'Not Available'],
-      ['CEO / Managing Director', 'Not Available'],
-      ['Owner / Director', 'Not Available'],
-      ['Public Designation', 'Not Available'],
-      ['Professional Profile', 'Not Available'],
-      ['Company Registration', 'Not Available'],
-      ['GST Verification', 'Pending Verification'],
-      ['Other Public Verification', 'Pending Verification'],
-    ],
-  },
-  {
-    title: 'Business Opportunities for JD Team',
-    icon: Lightbulb,
-    items: [
-      ['Website Improvement', 'Pending Analysis'],
-      ['Social Media Management', 'Pending Analysis'],
-      ['Digital Marketing', 'Pending Analysis'],
-      ['SEO Opportunities', 'Pending Analysis'],
-      ['Branding Opportunities', 'Pending Analysis'],
-      ['Automation Opportunities', 'Pending Analysis'],
-      ['CRM Requirements', 'Pending Analysis'],
-      ['AI Integration', 'Pending Analysis'],
-      ['Suggested JD Services', 'Pending Analysis'],
-      ['Opportunity Reason', 'Pending Analysis'],
-    ],
-  },
-  {
-    title: 'Data Collection & Verification',
-    icon: ShieldCheck,
-    items: [
-      ['Source Provider', 'Demo Data'],
-      ['Source Platform', 'Frontend Demo'],
-      ['Original Listing URL', 'Not Available'],
-      ['Collection Date', 'Not Available'],
-      ['Last Verified', 'Not Available'],
-      ['Verification Status', businessProfile.status],
-      ['Duplicate Status', 'Pending Verification'],
-      ['Missing Information', 'Not Available'],
-      ['Conflicting Information', 'Not Available'],
-      ['Research Notes', 'Demo profile for frontend testing'],
-    ],
-  },
-]
+function createProfileSections(
+  business?: Business,
+): ProfileSection[] {
+  const name = business?.name ?? initialBusinessProfile.name
+  const category = business?.category ?? initialBusinessProfile.category
 
-const sectionContainer = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.08,
+  return [
+    {
+      title: 'Basic Business Information',
+      icon: Building2,
+      items: [
+        ['Company Name', name],
+        ['Business Category', category],
+        ['Sub Category', 'Not Available'],
+        ['Business Description', initialBusinessProfile.description],
+        ['Business Type', 'Service Provider'],
+        ['Year Established', 'Not Available'],
+        ['Company Size', 'Not Available'],
+        ['Employee Count', 'Not Available'],
+      ],
     },
-  },
-}
-
-const sectionAnimation = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.4 },
-  },
+    {
+      title: 'Contact Information',
+      icon: Phone,
+      items: [
+        ['Primary Phone', business?.phone ?? 'Not Available'],
+        ['Alternate Phone', 'Not Available'],
+        ['Email Address', 'Not Available'],
+        ['Website', business?.website ?? 'Not Available'],
+        ['Contact Person', 'Not Available'],
+        ['WhatsApp', 'Not Available'],
+        ['Customer Support', 'Not Available'],
+        ['Enquiry URL', 'Not Available'],
+      ],
+    },
+    {
+      title: 'Business Location',
+      icon: MapPin,
+      items: [
+        ['Country', 'India'],
+        ['State', 'Tamil Nadu'],
+        ['City', business?.city ?? 'Not Available'],
+        ['Locality', 'Not Available'],
+        ['Full Address', 'Not Available'],
+        ['Postal Code', 'Not Available'],
+        ['Google Maps Link', 'Not Available'],
+        ['Branches', 'Not Available'],
+      ],
+    },
+    {
+      title: 'Online Presence',
+      icon: Globe,
+      items: [
+        ['Website', business?.website ?? 'Not Available'],
+        ['LinkedIn', 'Not Available'],
+        ['Facebook', 'Not Available'],
+        ['Instagram', 'Not Available'],
+        ['YouTube', 'Not Available'],
+        ['X / Twitter', 'Not Available'],
+        ['Website Quality', 'Pending Verification'],
+        ['Online Presence Summary', 'Pending Verification'],
+      ],
+    },
+    {
+      title: 'Business Reputation',
+      icon: Star,
+      items: [
+        ['Google Rating', 'Not Available'],
+        ['Google Reviews', 'Not Available'],
+        ['Justdial Rating', 'Not Available'],
+        ['IndiaMART Rating', 'Not Available'],
+        ['Positive Feedback', 'Not Available'],
+        ['Negative Feedback', 'Not Available'],
+        ['Overall Reputation', 'Pending Verification'],
+      ],
+    },
+    {
+      title: 'Business Operations',
+      icon: Briefcase,
+      items: [
+        ['Business Hours', 'Not Available'],
+        ['Working Days', 'Not Available'],
+        ['Business Status', 'Not Available'],
+        ['Services Offered', 'Not Available'],
+        ['Product Categories', 'Not Available'],
+        ['Service Locations', 'Not Available'],
+        ['Delivery / Shipping', 'Not Available'],
+        ['Certifications', 'Not Available'],
+      ],
+    },
+    {
+      title: 'Company & Decision-Maker Information',
+      icon: Users,
+      items: [
+        ['Founder', 'Not Available'],
+        ['CEO / Managing Director', 'Not Available'],
+        ['Owner / Director', 'Not Available'],
+        ['Public Designation', 'Not Available'],
+        ['Professional Profile', 'Not Available'],
+        ['Company Registration', 'Not Available'],
+        ['GST Verification', 'Pending Verification'],
+        ['Other Public Verification', 'Pending Verification'],
+      ],
+    },
+    {
+      title: 'Business Opportunities for JD Team',
+      icon: Lightbulb,
+      items: [
+        ['Website Improvement', 'Pending Analysis'],
+        ['Social Media Management', 'Pending Analysis'],
+        ['Digital Marketing', 'Pending Analysis'],
+        ['SEO Opportunities', 'Pending Analysis'],
+        ['Branding Opportunities', 'Pending Analysis'],
+        ['Automation Opportunities', 'Pending Analysis'],
+        ['CRM Requirements', 'Pending Analysis'],
+        ['AI Integration', 'Pending Analysis'],
+        ['Suggested JD Services', 'Pending Analysis'],
+        ['Opportunity Reason', 'Pending Analysis'],
+      ],
+    },
+    {
+      title: 'Data Collection & Verification',
+      icon: ShieldCheck,
+      items: [
+        ['Source Provider', business?.source ?? 'Demo Data'],
+        ['Source Platform', 'Frontend Demo'],
+        ['Original Listing URL', 'Not Available'],
+        ['Collection Date', 'Not Available'],
+        ['Last Verified', 'Not Available'],
+        ['Verification Status', business?.status ?? initialBusinessProfile.status],
+        ['Duplicate Status', 'Pending Verification'],
+        ['Missing Information', 'Not Available'],
+        ['Conflicting Information', 'Not Available'],
+        ['Research Notes', 'Demo profile for frontend testing'],
+      ],
+    },
+  ]
 }
 
 export default function BusinessProfiles() {
+  const location = useLocation()
+  const navigate = useNavigate()
+
+  const selectedBusiness = location.state?.business as
+    | Business
+    | undefined
+
+  const [sections, setSections] = useState<ProfileSection[]>(() =>
+    createProfileSections(selectedBusiness),
+  )
+
+  const [isEditing, setIsEditing] = useState(false)
+  const [saved, setSaved] = useState(false)
+
+  const profileName =
+    selectedBusiness?.name ?? initialBusinessProfile.name
+
+  const profileCategory =
+    selectedBusiness?.category ?? initialBusinessProfile.category
+
+  const profileStatus =
+    selectedBusiness?.status ?? initialBusinessProfile.status
+
+  const updateField = (
+    sectionIndex: number,
+    itemIndex: number,
+    newValue: string,
+  ) => {
+    setSections((current) =>
+      current.map((section, sIndex) => {
+        if (sIndex !== sectionIndex) return section
+
+        return {
+          ...section,
+          items: section.items.map((item, iIndex) =>
+            iIndex === itemIndex
+              ? [item[0], newValue]
+              : item,
+          ),
+        }
+      }),
+    )
+
+    setSaved(false)
+  }
+
+  const handleCancel = () => {
+    setSections(createProfileSections(selectedBusiness))
+    setIsEditing(false)
+    setSaved(false)
+  }
+
+  const handleSave = () => {
+    setIsEditing(false)
+    setSaved(true)
+  }
+
+  const sectionContainer = {
+    hidden: {},
+    visible: {
+      transition: { staggerChildren: 0.06 },
+    },
+  }
+
+  const sectionAnimation = {
+    hidden: { opacity: 0, y: 18 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.35 },
+    },
+  }
+
   return (
     <motion.div
       className="business-profiles-page"
@@ -179,39 +255,100 @@ export default function BusinessProfiles() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4 }}
     >
-
-      {/* Page Header */}
+      {/* Header */}
       <motion.div
         className="profile-header"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
       >
         <div>
-          <h2>Business Profiles</h2>
-          <p>
-            View complete business information, research details,
-            and verification records.
-          </p>
+          <h2>{profileName}</h2>
+          <p>{profileCategory}</p>
         </div>
 
-        <motion.span
-          className="profile-status"
-          whileHover={{ scale: 1.04 }}
-        >
-          <ShieldCheck size={16} />
-          {businessProfile.status}
-        </motion.span>
+        <div className="profile-header-actions">
+          <span className="profile-status">
+            <ShieldCheck size={16} />
+            {profileStatus}
+          </span>
+
+          {!isEditing ? (
+            <motion.button
+              className="profile-action-btn"
+              onClick={() => {
+                setIsEditing(true)
+                setSaved(false)
+              }}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+            >
+              <Pencil size={16} />
+              Edit Profile
+            </motion.button>
+          ) : (
+            <>
+              <motion.button
+                className="profile-action-btn"
+                onClick={handleSave}
+                whileTap={{ scale: 0.96 }}
+              >
+                <Save size={16} />
+                Save Changes
+              </motion.button>
+
+              <motion.button
+                className="profile-cancel-btn"
+                onClick={handleCancel}
+                whileTap={{ scale: 0.96 }}
+              >
+                <X size={16} />
+                Cancel
+              </motion.button>
+            </>
+          )}
+        </div>
       </motion.div>
 
-      {/* Business Information */}
+      {/* Back Button */}
+      <button
+        type="button"
+        className="profile-back-btn"
+        onClick={() => navigate('/all-businesses')}
+      >
+        <ArrowLeft size={16} />
+        Back to All Businesses
+      </button>
+
+      {/* Save Message */}
+      <AnimatePresence>
+        {saved && (
+          <motion.div
+            className="profile-save-message"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+          >
+            <ShieldCheck size={17} />
+            Changes saved in the current frontend session.
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {isEditing && (
+        <div className="profile-edit-notice">
+          <Pencil size={16} />
+          Edit mode is active. Update fields and click Save Changes.
+        </div>
+      )}
+
+      {/* Profile Sections */}
       <motion.div
         className="profile-sections"
         variants={sectionContainer}
         initial="hidden"
         animate="visible"
       >
-        {profileSections.map((section) => {
+        {sections.map((section, sectionIndex) => {
           const SectionIcon = section.icon
 
           return (
@@ -219,58 +356,56 @@ export default function BusinessProfiles() {
               className="profile-section"
               key={section.title}
               variants={sectionAnimation}
-              whileHover={{
-                y: -3,
-                transition: { duration: 0.2 },
-              }}
+              whileHover={{ y: -2 }}
             >
-
               <h3>
-                <motion.span
-                  style={{ display: 'inline-flex' }}
-                  whileHover={{ rotate: -6, scale: 1.1 }}
-                >
-                  <SectionIcon size={19} />
-                </motion.span>
-
+                <SectionIcon size={19} />
                 {section.title}
               </h3>
 
               <div className="profile-fields">
-                {section.items.map(([label, value], index) => (
-                  <motion.div
-                    className="profile-field"
-                    key={label}
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      duration: 0.3,
-                      delay: index * 0.025,
-                    }}
-                  >
+                {section.items.map(([label, value], itemIndex) => (
+                  <div className="profile-field" key={label}>
                     <span>{label}</span>
-                    <span>{value}</span>
-                  </motion.div>
+
+                    {isEditing ? (
+                      <input
+                        className="profile-edit-input"
+                        value={value}
+                        onChange={(event) =>
+                          updateField(
+                            sectionIndex,
+                            itemIndex,
+                            event.target.value,
+                          )
+                        }
+                      />
+                    ) : (
+                      <span
+                        className={
+                          value === 'Not Available' ||
+                          value === 'Pending Verification' ||
+                          value === 'Pending Analysis'
+                            ? 'profile-field-pending'
+                            : ''
+                        }
+                      >
+                        {value}
+                      </span>
+                    )}
+                  </div>
                 ))}
               </div>
-
             </motion.div>
           )
         })}
       </motion.div>
 
-      {/* Demo Disclaimer */}
-      <motion.p
-        className="profile-disclaimer"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.7 }}
-      >
-        Note: This is sample frontend data for demonstration.
-        Actual business information and verification will be
-        connected during backend integration.
-      </motion.p>
-
+      <p className="profile-disclaimer">
+        Note: This is sample frontend data. Changes are currently
+        held in component state only and will not persist after
+        refreshing the page. Backend integration will be added later.
+      </p>
     </motion.div>
   )
 }

@@ -372,3 +372,34 @@
     text-align: left;
   }
 }
+
+.business-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--color-brand, #FF6B2C);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.business-profile-link:hover {
+  text-decoration: underline;
+}
+
+.view-profile-btn {
+  padding: 7px 11px;
+  border: 1px solid var(--color-border, #263342);
+  border-radius: 6px;
+  color: var(--color-text-primary, #F3F6FA);
+  background: var(--color-secondary-surface, #192333);
+  cursor: pointer;
+}
+
+.view-profile-btn:hover {
+  border-color: var(--color-brand, #FF6B2C);
+  color: var(--color-brand, #FF6B2C);
+}

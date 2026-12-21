@@ -81,7 +81,7 @@ function Sidebar() {
 
         <div className="sidebar-brand-info">
           <h2>JAAZ DIGITAL</h2>
-          <span>INTEL ENGINE V4</span>
+          <span>Solutions</span>
         </div>
       </motion.div>
 
@@ -169,7 +169,7 @@ function Sidebar() {
           </div>
 
           <div>
-            <strong>Intel Engine V4</strong>
+            <strong>Solution</strong>
             <span>Business Intelligence</span>
           </div>
         </motion.div>
