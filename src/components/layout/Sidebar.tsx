@@ -43,10 +43,7 @@ const menuContainer = {
 }
 
 const menuItemAnimation = {
-  hidden: {
-    opacity: 0,
-    x: -12,
-  },
+  hidden: { opacity: 0, x: -12 },
   visible: {
     opacity: 1,
     x: 0,
@@ -68,15 +65,64 @@ function Sidebar() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: 'easeOut' }}
       >
+
+        {/* Animated JD Mascot Logo */}
         <motion.div
           className="sidebar-logo"
+          initial={{
+            opacity: 0,
+            scale: 0.5,
+            rotate: -90,
+          }}
+          animate={{
+            opacity: 1,
+            scale: 1,
+            rotate: 0,
+          }}
           whileHover={{
             scale: 1.08,
-            rotate: -4,
+            rotate: 5,
           }}
-          transition={{ duration: 0.2 }}
+          transition={{
+            duration: 0.8,
+            ease: 'easeOut',
+          }}
+          style={{
+            width: 54,
+            height: 60,
+            minWidth: 54,
+            padding: 3,
+            overflow: 'hidden',
+            borderRadius: 12,
+            background: '#000000',
+            boxShadow: '0 0 15px rgba(255, 107, 44, 0.20)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
         >
-          JD
+          <motion.img
+            src="/images/jd-mascot.png"
+            alt="JD Digital Mascot Logo"
+            initial={{
+              opacity: 0,
+              scale: 0.7,
+            }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+            }}
+            transition={{
+              duration: 0.7,
+              delay: 0.2,
+            }}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              display: 'block',
+            }}
+          />
         </motion.div>
 
         <div className="sidebar-brand-info">
@@ -87,11 +133,15 @@ function Sidebar() {
 
       {/* Navigation */}
       <nav className="sidebar-navigation">
+
         <motion.div
           className="sidebar-section-label"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.1, duration: 0.4 }}
+          transition={{
+            delay: 0.1,
+            duration: 0.4,
+          }}
         >
           MAIN MENU
         </motion.div>
@@ -137,9 +187,14 @@ function Sidebar() {
                           scale: 1.12,
                           x: 2,
                         }}
-                        transition={{ duration: 0.18 }}
+                        transition={{
+                          duration: 0.18,
+                        }}
                       >
-                        <Icon size={18} strokeWidth={1.8} />
+                        <Icon
+                          size={18}
+                          strokeWidth={1.8}
+                        />
                       </motion.span>
 
                       <span>{item.label}</span>
@@ -155,14 +210,27 @@ function Sidebar() {
       {/* Bottom Information */}
       <motion.div
         className="sidebar-bottom"
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.65 }}
+        initial={{
+          opacity: 0,
+          y: 12,
+        }}
+        animate={{
+          opacity: 1,
+          y: 0,
+        }}
+        transition={{
+          duration: 0.45,
+          delay: 0.65,
+        }}
       >
         <motion.div
           className="sidebar-version-card"
-          whileHover={{ y: -3 }}
-          transition={{ duration: 0.2 }}
+          whileHover={{
+            y: -3,
+          }}
+          transition={{
+            duration: 0.2,
+          }}
         >
           <div className="version-icon">
             <Zap size={16} />

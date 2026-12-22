@@ -528,3 +528,28 @@
   background: var(--color-border);
   border-radius: 10px;
 }
+
+.topbar-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.topbar-label {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #F3F6FA;
+}
+
+.topbar-subtitle {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #A1AEC0;
+}
+
+.admin-profile span {
+  font-weight: 700;
+  color: #F3F6FA;
+}
