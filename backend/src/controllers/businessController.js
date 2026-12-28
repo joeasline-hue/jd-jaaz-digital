@@ -126,7 +126,61 @@ const filterBusinesses = async (req, res) => {
     })
   }
 }
+// Add New Business
+const addBusiness = async (req, res) => {
+  try {
+    const {
+      business_name,
+      category,
+      address,
+      city,
+      state,
+      country,
+      postal_code,
+      website,
+      phone
+    } = req.body
 
+    if (!business_name || !category) {
+      return res.status(400).json({
+        success: false,
+        message: 'Business name and category are required'
+      })
+    }
+
+    const [result] = await db.query(
+      `INSERT INTO businesses
+      (business_name, category, address, city, state, country,
+       postal_code, website, phone, verification_status)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        business_name,
+        category,
+        address || null,
+        city || null,
+        state || null,
+        country || null,
+        postal_code || null,
+        website || null,
+        phone || null,
+        'Pending'
+      ]
+    )
+
+    res.status(201).json({
+      success: true,
+      message: 'Business added successfully',
+      business_id: result.insertId
+    })
+  } catch (error) {
+    console.error('Add Business Error:', error.message)
+
+    res.status(500).json({
+      success: false,
+      message: 'Failed to add business'
+    })
+  }
+}
 
 
 // Export controllers
@@ -134,5 +188,6 @@ module.exports = {
   getAllBusinesses,
   getBusinessById,
   searchBusinesses,
-  filterBusinesses
+  filterBusinesses,
+  addBusiness
 }

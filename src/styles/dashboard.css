@@ -98,19 +98,25 @@
   gap: var(--card-gap);
 }
 
+/* ================================
+   STAT CARDS
+================================ */
+
 .dashboard-stat-card {
   min-width: 0;
   padding: 19px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  transition: var(--transition-normal);
+  cursor: default;
+  transition: none;
+  user-select: none;
 }
 
 .dashboard-stat-card:hover {
-  border-color: var(--color-border-light);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--color-border);
+  transform: none;
+  box-shadow: none;
 }
 
 .stat-card-top {
