@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 
 import type { Business } from '../../types/business'
+import Button from '../../components/common/Button'
 import './business-profiles.css'
 
 interface ProfileSection {
@@ -209,10 +210,11 @@ export default function BusinessProfiles() {
 
         return {
           ...section,
-          items: section.items.map((item, iIndex) =>
-            iIndex === itemIndex
-              ? [item[0], newValue]
-              : item,
+          items: section.items.map(
+            (item, iIndex): [string, string] =>
+              iIndex === itemIndex
+                ? [item[0], newValue]
+                : item,
           ),
         }
       }),
@@ -273,51 +275,54 @@ export default function BusinessProfiles() {
           </span>
 
           {!isEditing ? (
-            <motion.button
+            <Button
+              type="button"
+              variant="primary"
               className="profile-action-btn"
               onClick={() => {
                 setIsEditing(true)
                 setSaved(false)
               }}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
             >
               <Pencil size={16} />
               Edit Profile
-            </motion.button>
+            </Button>
           ) : (
             <>
-              <motion.button
+              <Button
+                type="button"
+                variant="primary"
                 className="profile-action-btn"
                 onClick={handleSave}
-                whileTap={{ scale: 0.96 }}
               >
                 <Save size={16} />
                 Save Changes
-              </motion.button>
+              </Button>
 
-              <motion.button
+              <Button
+                type="button"
+                variant="secondary"
                 className="profile-cancel-btn"
                 onClick={handleCancel}
-                whileTap={{ scale: 0.96 }}
               >
                 <X size={16} />
                 Cancel
-              </motion.button>
+              </Button>
             </>
           )}
         </div>
       </motion.div>
 
       {/* Back Button */}
-      <button
+      <Button
         type="button"
+        variant="secondary"
         className="profile-back-btn"
         onClick={() => navigate('/all-businesses')}
       >
         <ArrowLeft size={16} />
         Back to All Businesses
-      </button>
+      </Button>
 
       {/* Save Message */}
       <AnimatePresence>

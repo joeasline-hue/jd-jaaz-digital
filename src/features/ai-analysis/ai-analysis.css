@@ -1,10 +1,13 @@
 
-/* AI Research & Analysis Page */
+ /* =================================
+    AI RESEARCH & ANALYSIS PAGE
+ ================================= */
 
 .ai-analysis-page {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-width: 0;
 }
 
 /* Page Heading */
@@ -29,7 +32,7 @@
   font-size: 14px;
 }
 
-/* AI Overview */
+/* AI Overview - Read Only */
 
 .ai-analysis-overview {
   display: flex;
@@ -39,6 +42,14 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
+  cursor: default;
+  transition: none;
+}
+
+.ai-analysis-overview:hover {
+  border-color: var(--color-border);
+  transform: none;
+  box-shadow: none;
 }
 
 .ai-overview-icon {
@@ -73,9 +84,10 @@
   border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 600;
+  cursor: default;
 }
 
-/* Analysis Cards */
+/* Analysis Cards - Static Information */
 
 .ai-analysis-grid {
   display: grid;
@@ -84,15 +96,20 @@
 }
 
 .ai-analysis-card {
+  min-width: 0;
   padding: 22px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  transition: border-color 0.2s ease;
+  cursor: default;
+  transition: none;
+  user-select: none;
 }
 
 .ai-analysis-card:hover {
-  border-color: var(--color-primary);
+  border-color: var(--color-border);
+  transform: none;
+  box-shadow: none;
 }
 
 .ai-card-icon {
@@ -130,6 +147,7 @@
   border-radius: var(--radius-sm);
   font-size: 11px;
   font-weight: 600;
+  cursor: default;
 }
 
 /* Responsive */

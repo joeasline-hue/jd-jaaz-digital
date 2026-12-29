@@ -1,0 +1,19 @@
+
+.common-card {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  transition: var(--transition-fast);
+}
+
+.common-card:hover {
+  border-color: var(--color-border-light);
+}
+
+@media (max-width: 768px) {
+  .common-card {
+    padding: 15px;
+  }
+}

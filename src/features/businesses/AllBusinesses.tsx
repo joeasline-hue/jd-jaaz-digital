@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
@@ -6,6 +5,7 @@ import {
   Search,
   Filter,
   Building2,
+  ShieldCheck,
   Globe,
   Phone,
   ChevronLeft,
@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 
 import type { Business } from '../../types/business'
+import Button from '../../components/common/Button'
 import './all-businesses.css'
 
 const demoBusinesses: Business[] = [
@@ -191,7 +192,7 @@ export default function AllBusinesses() {
           variants={itemAnimation}
           whileHover={{ y: -5 }}
         >
-          <ShieldCheckIcon />
+          <ShieldCheck size={20} />
           <span>Verified</span>
           <strong>{verifiedCount}</strong>
         </motion.div>
@@ -254,16 +255,15 @@ export default function AllBusinesses() {
           <option value="za">Name: Z to A</option>
         </select>
 
-        <motion.button
+        <Button
           type="button"
+          variant="secondary"
           className="reset-button"
           onClick={handleReset}
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.96 }}
         >
           <RotateCcw size={16} />
           Reset
-        </motion.button>
+        </Button>
       </motion.div>
 
       {/* Business Table */}
@@ -301,14 +301,15 @@ export default function AllBusinesses() {
                     }}
                   >
                     <td>
-                      <button
+                      <Button
                         type="button"
+                        variant="secondary"
                         className="business-profile-link"
                         onClick={() => openBusinessProfile(business)}
                       >
                         {business.name}
                         <ExternalLink size={13} />
-                      </button>
+                      </Button>
                     </td>
 
                     <td>{business.category}</td>
@@ -335,13 +336,14 @@ export default function AllBusinesses() {
                     </td>
 
                     <td>
-                      <button
+                      <Button
                         type="button"
+                        variant="secondary"
                         className="view-profile-btn"
                         onClick={() => openBusinessProfile(business)}
                       >
                         View Profile
-                      </button>
+                      </Button>
                     </td>
                   </motion.tr>
                 ))
@@ -387,35 +389,33 @@ export default function AllBusinesses() {
             <option value={50}>50 / page</option>
           </select>
 
-          <motion.button
+          <Button
             type="button"
+            variant="secondary"
             className="pagination-button"
             disabled={safePage <= 1}
             onClick={() => setCurrentPage(Math.max(1, safePage - 1))}
           >
             <ChevronLeft size={16} />
             Previous
-          </motion.button>
+          </Button>
 
           <span className="page-number">
             {safePage} / {Math.max(totalPages, 1)}
           </span>
 
-          <motion.button
+          <Button
             type="button"
+            variant="secondary"
             className="pagination-button"
             disabled={safePage >= totalPages}
             onClick={() => setCurrentPage(safePage + 1)}
           >
             Next
             <ChevronRight size={16} />
-          </motion.button>
+          </Button>
         </div>
       </motion.div>
     </motion.div>
   )
-}
-
-function ShieldCheckIcon() {
-  return <Building2 size={20} />
 }

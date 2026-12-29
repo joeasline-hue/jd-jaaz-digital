@@ -1,36 +1,60 @@
 
+/* =================================
+   SETTINGS PAGE
+================================= */
+
 .settings-page {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
 }
+
+/* Header */
 
 .settings-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .settings-header h1 {
   margin: 0 0 8px;
+  color: var(--color-text-primary);
   font-size: 26px;
+  font-weight: 700;
 }
 
 .settings-header p {
   margin: 0;
   color: var(--color-text-secondary);
+  font-size: 13px;
 }
 
 .settings-header > svg {
+  flex-shrink: 0;
   color: var(--color-primary);
 }
+
+/* Settings Cards - Static Containers */
 
 .settings-card {
   padding: 22px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+  cursor: default;
+  transition: none;
 }
+
+.settings-card:hover {
+  border-color: var(--color-border);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Section Title */
 
 .settings-section-title {
   display: flex;
@@ -41,12 +65,15 @@
 }
 
 .settings-section-title > svg {
+  flex-shrink: 0;
   color: var(--color-primary);
 }
 
 .settings-section-title h2 {
   margin: 0 0 5px;
+  color: var(--color-text-primary);
   font-size: 17px;
+  font-weight: 650;
 }
 
 .settings-section-title p {
@@ -55,6 +82,8 @@
   font-size: 13px;
 }
 
+/* Settings Options */
+
 .settings-option {
   display: flex;
   align-items: center;
@@ -62,6 +91,8 @@
   gap: 20px;
   padding: 17px 0;
   border-bottom: 1px solid var(--color-border);
+  cursor: default;
+  transition: none;
 }
 
 .settings-option:last-child {
@@ -70,27 +101,36 @@
 }
 
 .settings-option strong {
+  color: var(--color-text-primary);
   font-size: 14px;
+  font-weight: 600;
 }
 
 .settings-option p {
   margin: 5px 0 0;
   color: var(--color-text-secondary);
   font-size: 12px;
+  line-height: 1.5;
 }
 
 .settings-value {
   color: var(--color-success);
   font-size: 13px;
   font-weight: 600;
+  cursor: default;
 }
+
+/* Checkbox - Interactive */
 
 .settings-option input[type="checkbox"] {
   width: 18px;
   height: 18px;
+  flex-shrink: 0;
   accent-color: var(--color-primary);
   cursor: pointer;
 }
+
+/* Select - Interactive */
 
 .settings-option select {
   min-width: 120px;
@@ -100,7 +140,22 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   outline: none;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
 }
+
+.settings-option select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.settings-option select option {
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+}
+
+/* Settings Actions */
 
 .settings-actions {
   display: flex;
@@ -110,16 +165,20 @@
   gap: 12px;
 }
 
+/* Reset Button */
+
 .settings-reset-button,
 .settings-save-button {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 10px 16px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .settings-reset-button {
@@ -128,22 +187,61 @@
   border: 1px solid var(--color-border);
 }
 
+.settings-reset-button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+/* Save Button */
+
 .settings-save-button {
   color: white;
   background: var(--color-primary);
   border: 1px solid var(--color-primary);
 }
 
+.settings-save-button:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+/* Disabled Buttons */
+
+.settings-reset-button:disabled,
+.settings-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Success Message */
+
 .settings-success {
   margin-right: auto;
   color: var(--color-success);
   font-size: 13px;
+  font-weight: 500;
 }
+
+/* Disclaimer */
 
 .settings-disclaimer {
   margin: 0;
   color: var(--color-text-muted);
   font-size: 12px;
+  line-height: 1.6;
+  cursor: default;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+  .settings-header h1 {
+    font-size: 23px;
+  }
+
+  .settings-card {
+    padding: 18px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -153,9 +251,26 @@
 
   .settings-option {
     align-items: flex-start;
+    gap: 12px;
   }
 
   .settings-option select {
     min-width: 90px;
+    max-width: 130px;
+  }
+
+  .settings-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .settings-reset-button,
+  .settings-save-button {
+    width: 100%;
+  }
+
+  .settings-success {
+    margin-right: 0;
+    text-align: center;
   }
 }

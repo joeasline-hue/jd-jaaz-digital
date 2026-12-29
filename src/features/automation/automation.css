@@ -1,10 +1,13 @@
 
-/* Automation Page */
+/* =================================
+   AUTOMATION & SCHEDULING PAGE
+================================= */
 
 .automation-page {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-width: 0;
 }
 
 /* Header */
@@ -43,7 +46,7 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .automation-primary-button {
@@ -52,7 +55,7 @@
   border: 1px solid var(--color-primary);
 }
 
-.automation-primary-button:hover {
+.automation-primary-button:hover:not(:disabled) {
   background: var(--color-primary-hover);
 }
 
@@ -62,7 +65,17 @@
   border: 1px solid var(--color-border);
 }
 
-/* Overview Cards */
+.automation-secondary-button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.automation-primary-button:disabled,
+.automation-secondary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Overview Cards - Read Only */
 
 .automation-overview {
   display: grid;
@@ -74,11 +87,21 @@
   display: flex;
   align-items: center;
   gap: 15px;
+  min-width: 0;
   padding: 22px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   color: var(--color-primary);
+  cursor: default;
+  transition: none;
+  user-select: none;
+}
+
+.automation-overview-card:hover {
+  border-color: var(--color-border);
+  transform: none;
+  box-shadow: none;
 }
 
 .automation-overview-card p {
@@ -118,6 +141,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .automation-form-group label {
@@ -136,11 +160,13 @@
   border-radius: var(--radius-sm);
   outline: none;
   font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .automation-form-group input:focus,
 .automation-form-group select:focus {
   border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
 }
 
 .automation-form-group input::placeholder {
@@ -215,6 +241,15 @@
   white-space: nowrap;
 }
 
+.automation-table tbody tr {
+  cursor: default;
+  transition: none;
+}
+
+.automation-table tbody tr:hover {
+  background: transparent;
+}
+
 .automation-table tbody tr:last-child td {
   border-bottom: none;
 }
@@ -225,7 +260,7 @@
   color: var(--color-text-secondary);
 }
 
-/* Status */
+/* Status - Read Only */
 
 .automation-status {
   display: inline-block;
@@ -233,6 +268,8 @@
   border-radius: var(--radius-sm);
   font-size: 11px;
   font-weight: 600;
+  cursor: default;
+  user-select: none;
 }
 
 .automation-status.active {
@@ -245,7 +282,7 @@
   background: var(--color-surface-secondary);
 }
 
-/* Actions */
+/* Actions - Keep Interactive */
 
 .automation-actions {
   display: flex;
@@ -264,11 +301,17 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.automation-actions button:hover {
+.automation-actions button:hover:not(:disabled) {
   color: var(--color-primary);
   border-color: var(--color-primary);
+}
+
+.automation-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* Empty State & Note */
@@ -283,6 +326,7 @@
   margin: 0;
   color: var(--color-text-muted);
   font-size: 12px;
+  cursor: default;
 }
 
 /* Responsive */
