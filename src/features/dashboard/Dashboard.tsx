@@ -48,7 +48,7 @@ const stats = [
   {
     title: 'Verified Records',
     value: '724',
-    change: '+16.2%',
+    change: '+16.2%', 
     description: 'Compared to last month',
     icon: ShieldCheck,
     color: 'teal',
