@@ -18,8 +18,9 @@ import {
 import { useNavigate } from 'react-router-dom'
 
 import PageHeader from '../../components/common/PageHeader'
-import Card from '../../components/common/Card'
-import Badge from '../../components/common/Badger'
+import Card from '../../components/common/card/Card'
+import Badge from '../../components/common/badge/Badger'
+import Button from '../../components/common/button/Button'
 
 import StatCard from '../../components/dashboard/StatCard'
 import AnimatedNumber from '../../components/dashboard/AnimatedNumber'
@@ -30,7 +31,7 @@ import '../../styles/dashboard.css'
 const stats = [
   {
     title: 'Total Businesses',
-    value: '1,248',
+    value: '1,246',
     change: '+12.8%',
     description: 'Compared to last month',
     icon: Building2,
@@ -366,13 +367,14 @@ function Dashboard() {
                 <p>Business data quality overview</p>
               </div>
 
-              <button
+              <Button
+                variant="secondary"
                 className="panel-icon-btn"
                 onClick={() => navigate('/data-verification')}
                 aria-label="Open data verification"
               >
                 <ArrowUpRight size={17} />
-              </button>
+              </Button>
             </div>
 
             <div className="verification-chart-wrap">
@@ -541,12 +543,13 @@ function Dashboard() {
               improvement opportunities.
             </p>
 
-            <button
+            <Button
+              variant="primary"
               className="text-action-btn"
               onClick={() => navigate('/ai-analysis')}
             >
               Explore Opportunities <ArrowRight size={15} />
-            </button>
+            </Button>
           </Card>
         </motion.div>
       </div>
@@ -564,12 +567,13 @@ function Dashboard() {
               <p>Latest businesses added to your research database</p>
             </div>
 
-            <button
+            <Button
+              variant="secondary"
               className="text-action-btn"
               onClick={() => navigate('/all-businesses')}
             >
               View All <ArrowRight size={15} />
-            </button>
+            </Button>
           </div>
 
           <div className="business-table-wrapper">
@@ -632,13 +636,14 @@ function Dashboard() {
                     <td>{business.date}</td>
 
                     <td>
-                      <button
+                      <Button
+                        variant="secondary"
                         className="table-action-btn"
                         onClick={() => navigate('/business-profiles')}
                         aria-label={`View ${business.name}`}
                       >
                         <ArrowUpRight size={16} />
-                      </button>
+                      </Button>
                     </td>
                   </motion.tr>
                 ))}
@@ -661,56 +666,68 @@ function Dashboard() {
         </div>
 
         <div className="quick-action-grid">
-          <motion.button
-            onClick={() => navigate('/business-research')}
+          <motion.div
             whileHover={{ y: -4 }}
             whileTap={{ scale: 0.98 }}
           >
-            <span className="quick-action-icon orange">
-              <Search size={19} />
-            </span>
+            <Button
+              variant="secondary"
+              onClick={() => navigate('/business-research')}
+            >
+              <span className="quick-action-icon orange">
+                <Search size={19} />
+              </span>
 
-            <span>
-              <strong>Start Research</strong>
-              <small>Discover new businesses</small>
-            </span>
+              <span>
+                <strong>Start Research</strong>
+                <small>Discover new businesses</small>
+              </span>
 
-            <ArrowRight size={16} className="quick-action-arrow" />
-          </motion.button>
+              <ArrowRight size={16} className="quick-action-arrow" />
+            </Button>
+          </motion.div>
 
-          <motion.button
-            onClick={() => navigate('/data-verification')}
+          <motion.div
             whileHover={{ y: -4 }}
             whileTap={{ scale: 0.98 }}
           >
-            <span className="quick-action-icon teal">
-              <ShieldCheck size={19} />
-            </span>
+            <Button
+              variant="secondary"
+              onClick={() => navigate('/data-verification')}
+            >
+              <span className="quick-action-icon teal">
+                <ShieldCheck size={19} />
+              </span>
 
-            <span>
-              <strong>Verify Data</strong>
-              <small>Review business records</small>
-            </span>
+              <span>
+                <strong>Verify Data</strong>
+                <small>Review business records</small>
+              </span>
 
-            <ArrowRight size={16} className="quick-action-arrow" />
-          </motion.button>
+              <ArrowRight size={16} className="quick-action-arrow" />
+            </Button>
+          </motion.div>
 
-          <motion.button
-            onClick={() => navigate('/reports')}
+          <motion.div
             whileHover={{ y: -4 }}
             whileTap={{ scale: 0.98 }}
           >
-            <span className="quick-action-icon blue">
-              <Building2 size={19} />
-            </span>
+            <Button
+              variant="secondary"
+              onClick={() => navigate('/reports')}
+            >
+              <span className="quick-action-icon blue">
+                <Building2 size={19} />
+              </span>
 
-            <span>
-              <strong>Generate Reports</strong>
-              <small>View research reports</small>
-            </span>
+              <span>
+                <strong>Generate Reports</strong>
+                <small>View research reports</small>
+              </span>
 
-            <ArrowRight size={16} className="quick-action-arrow" />
-          </motion.button>
+              <ArrowRight size={16} className="quick-action-arrow" />
+            </Button>
+          </motion.div>
         </div>
       </motion.section>
 

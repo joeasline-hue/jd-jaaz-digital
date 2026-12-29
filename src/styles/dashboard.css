@@ -659,14 +659,12 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 0;
-  color: var(--color-primary);
-  background: transparent;
-  border: none;
   font-size: 12px;
   font-weight: 600;
-  cursor: pointer;
-  transition: var(--transition-fast);
+}
+
+.text-action-btn:hover {
+  color: var(--color-primary-hover);
 }
 
 .text-action-btn:hover {
@@ -827,17 +825,10 @@
   min-width: 0;
   padding: 13px;
   text-align: left;
-  color: var(--color-text-primary);
-  background: var(--color-surface-secondary);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  transition: var(--transition-fast);
 }
 
 .quick-action-grid button:hover {
   border-color: var(--color-primary-border);
-  background: var(--color-surface-hover);
 }
 
 .quick-action-grid button > span:nth-child(2) {

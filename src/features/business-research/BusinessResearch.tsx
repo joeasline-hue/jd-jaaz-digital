@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+
 import {
   Search,
   MapPin,
@@ -14,7 +15,9 @@ import {
 } from 'lucide-react'
 
 import type { Business } from '../../types/business'
+import Input from '../../components/common/input/Input'
 import ResearchResults from './ResearchResults'
+
 import './business-research.css'
 
 export default function BusinessResearch() {
@@ -69,7 +72,6 @@ export default function BusinessResearch() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4 }}
     >
-
       {/* Page Header */}
       <motion.div
         className="research-page-header"
@@ -98,7 +100,6 @@ export default function BusinessResearch() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, delay: 0.12 }}
       >
-
         <div className="research-card-header">
           <motion.div
             className="research-card-icon"
@@ -109,7 +110,9 @@ export default function BusinessResearch() {
 
           <div>
             <h2>Start New Research</h2>
-            <p>Enter your search criteria to create a research request.</p>
+            <p>
+              Enter your search criteria to create a research request.
+            </p>
           </div>
         </div>
 
@@ -120,7 +123,6 @@ export default function BusinessResearch() {
           onSubmit={handleSearch}
           noValidate
         >
-
           <div className="research-form-grid">
 
             {/* Business Location */}
@@ -135,35 +137,26 @@ export default function BusinessResearch() {
                 <span className="required-star">*</span>
               </label>
 
-              <div className={`form-input ${errors.location ? 'input-error' : ''}`}>
+              <div className="form-input">
                 <MapPin size={17} />
 
-                <input
+                <Input
                   id="business-location"
                   type="text"
                   placeholder="Example: Chennai, Tamil Nadu"
                   value={location}
                   disabled={isLoading}
+                  error={errors.location}
                   onChange={(e) => {
                     setLocation(e.target.value)
-                    setErrors((prev) => ({ ...prev, location: '' }))
+                    setErrors((prev) => ({
+                      ...prev,
+                      location: '',
+                    }))
                     setSuccess('')
                   }}
                 />
               </div>
-
-              <AnimatePresence>
-                {errors.location && (
-                  <motion.span
-                    className="field-error"
-                    initial={{ opacity: 0, height: 0, y: -5 }}
-                    animate={{ opacity: 1, height: 'auto', y: 0 }}
-                    exit={{ opacity: 0, height: 0 }}
-                  >
-                    {errors.location}
-                  </motion.span>
-                )}
-              </AnimatePresence>
             </motion.div>
 
             {/* Business Category */}
@@ -178,35 +171,26 @@ export default function BusinessResearch() {
                 <span className="required-star">*</span>
               </label>
 
-              <div className={`form-input ${errors.category ? 'input-error' : ''}`}>
+              <div className="form-input">
                 <Building2 size={17} />
 
-                <input
+                <Input
                   id="business-category"
                   type="text"
                   placeholder="Example: Digital Marketing Agencies"
                   value={category}
                   disabled={isLoading}
+                  error={errors.category}
                   onChange={(e) => {
                     setCategory(e.target.value)
-                    setErrors((prev) => ({ ...prev, category: '' }))
+                    setErrors((prev) => ({
+                      ...prev,
+                      category: '',
+                    }))
                     setSuccess('')
                   }}
                 />
               </div>
-
-              <AnimatePresence>
-                {errors.category && (
-                  <motion.span
-                    className="field-error"
-                    initial={{ opacity: 0, height: 0, y: -5 }}
-                    animate={{ opacity: 1, height: 'auto', y: 0 }}
-                    exit={{ opacity: 0, height: 0 }}
-                  >
-                    {errors.category}
-                  </motion.span>
-                )}
-              </AnimatePresence>
             </motion.div>
 
             {/* Maximum Results */}
@@ -251,6 +235,7 @@ export default function BusinessResearch() {
             transition={{ delay: 0.45 }}
           >
             <Info size={16} />
+
             <p>
               Only publicly available business information will be considered
               when live research integration is enabled.
@@ -273,7 +258,10 @@ export default function BusinessResearch() {
             >
               {isLoading ? (
                 <>
-                  <LoaderCircle size={17} className="research-spinner" />
+                  <LoaderCircle
+                    size={17}
+                    className="research-spinner"
+                  />
                   Creating Request...
                 </>
               ) : (
@@ -314,7 +302,9 @@ export default function BusinessResearch() {
         <div className="results-heading">
           <div>
             <h2>Research Results</h2>
-            <p>Businesses collected from your research requests.</p>
+            <p>
+              Businesses collected from your research requests.
+            </p>
           </div>
         </div>
 
@@ -329,6 +319,7 @@ export default function BusinessResearch() {
         transition={{ delay: 0.6 }}
       >
         <Info size={14} />
+
         Frontend demo mode: research requests are simulated. Live business
         collection will be connected during backend integration.
       </motion.div>

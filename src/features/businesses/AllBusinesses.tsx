@@ -15,7 +15,7 @@ import {
 } from 'lucide-react'
 
 import type { Business } from '../../types/business'
-import Button from '../../components/common/Button'
+import Button from '../../components/common/button/Button'
 import './all-businesses.css'
 
 const demoBusinesses: Business[] = [

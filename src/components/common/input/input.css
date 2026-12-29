@@ -1,0 +1,76 @@
+
+/* INPUT WRAPPER */
+
+.common-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+/* INPUT LABEL */
+
+.common-input-label {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* INPUT FIELD */
+
+.common-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 13px;
+
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  font-family: inherit;
+  font-size: 13px;
+
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.common-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.common-input:hover {
+  border-color: var(--color-border-light);
+}
+
+.common-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(255, 107, 44, 0.12);
+}
+
+/* ERROR STATE */
+
+.common-input-error {
+  border-color: var(--color-danger);
+}
+
+.common-input-error-text {
+  color: var(--color-danger);
+  font-size: 11px;
+}
+
+/* DISABLED STATE */
+
+.common-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .common-input {
+    min-height: 40px;
+    font-size: 12px;
+  }
+}

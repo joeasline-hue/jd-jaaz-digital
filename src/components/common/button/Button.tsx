@@ -2,8 +2,14 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import './Button.css'
 
-type ButtonVariant = 'primary' | 'secondary' | 'danger'
-
+type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'danger'
+  | 'offer'
+  | 'glow'
+  | 'gradient'
+  | 'outline'
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant
   children: ReactNode

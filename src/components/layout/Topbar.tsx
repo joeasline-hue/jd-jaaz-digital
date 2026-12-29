@@ -1,5 +1,6 @@
 
 import { Search, Bell, ChevronDown } from 'lucide-react'
+import Button from '../common/button/Button'
 
 export default function Topbar() {
   return (
@@ -23,12 +24,14 @@ export default function Topbar() {
           />
         </div>
 
-        <button
+        <Button
+          type="button"
+          variant="secondary"
           className="icon-button"
           aria-label="Notifications"
         >
           <Bell size={19} />
-        </button>
+        </Button>
 
         <div className="admin-profile">
           <span>Admin</span>
